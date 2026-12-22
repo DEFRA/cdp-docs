@@ -134,7 +134,7 @@ with Microsoft Entra ID. Only the public frontend is on the internet; the staff 
 %%{init: {"flowchart": {"rankSpacing": 28, "subGraphTitleMargin": {"top": 4, "bottom": 22}}}}%%
 flowchart TB
     PUB(["icon:users Public"]) -->|"🔒"| PLB["icon:waf icon:alb Public ALB"] -->|"🔒"| FEP
-    STAFF(["icon:client Defra staff"]) -->|"🔒"| ILB["icon:waf icon:alb Internal ALB"] -->|"🔒"| FEI
+    STAFF(["icon:office Defra network"]) -->|"🔒"| ILB["icon:waf icon:alb Internal ALB"] -->|"🔒"| FEI
     DID(["Defra ID"]) <-.->|"🔒 sign-in"| FEP
     AAD(["icon:microsoft Entra ID"]) <-.->|"🔒 sign-in"| FEI
     subgraph PZ["Public zone"]
@@ -296,7 +296,7 @@ most of the patterns above.
 ```mermaid
 %%{init: {"flowchart": {"rankSpacing": 34}}}%%
 flowchart LR
-    STAFF(["icon:client Defra staff"]) -->|"🔒"| LB["icon:waf icon:alb Internal ALB"] -->|"🔒"| FE["icon:ecs-service Portal frontend"]
+    STAFF(["icon:office Defra network"]) -->|"🔒"| LB["icon:waf icon:alb Internal ALB"] -->|"🔒"| FE["icon:ecs-service Portal frontend"]
     AAD(["icon:microsoft Entra ID"]) <-.->|"🔒 sign-in"| FE
     FE -->|"🔒"| R[("icon:redis Redis")]
     subgraph PR["Protected zone"]
