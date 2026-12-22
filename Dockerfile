@@ -19,5 +19,5 @@ RUN uv run mkdocs build --strict \
  && echo ok > /site/health
 
 USER nobody
-EXPOSE 3000
-ENTRYPOINT ["python", "-m", "http.server", "3000", "--directory", "/site"]
+EXPOSE 8085
+ENTRYPOINT ["python", "-m", "http.server", "8085", "--directory", "/site"]
