@@ -55,6 +55,7 @@ The script is safe to re-run: it replaces everything below the `nav: generated` 
 | No routine access to production data | `shared/shared-responsibility.md` |
 | Environments, zones, and deployment | `shared/how-cdp-works.md` |
 | Capabilities and how to get them | `architects/building-blocks.md` |
+| What the CDP team plans to do | `roadmap.yml` |
 | Colour keys for boxes and diagrams | `README.md` |
 | Common questions: links only, never answers | `engineers/reference/common-questions.md` |
 
@@ -146,6 +147,24 @@ Facts the CDP team needs to confirm are marked in the pages:
 ```bash
 grep -rn 'VERIFY' docs/
 ```
+
+## The roadmap
+
+The board in `roadmap.md` is generated from `roadmap.yml`, so change items there. The comments at the top of that file
+explain each field. Edit the text around the board in `roadmap.md`.
+
+At each monthly review:
+
+1. Move items by changing `horizon`, and set `status` to `in-progress` when work starts or `available` when teams can
+   use it. Available items stay on the board until you move them. Set delivered items to `done`, and point `link` at the
+   guide that explains how to use them. Delete them once they're no longer news.
+2. Change `reviewed` to today's date, even if nothing moved, so readers can trust the page.
+3. Build the site, then commit `roadmap.yml` and `roadmap.md` together. To update the page without a build, run
+   `uv run python -I docs/tools/build-roadmap.py`.
+
+Write each title as something teams will be able to do. "Restore your own database" tells a reader more than "Backup
+phase 2". Lane names, time ranges, and which lanes start open are set in `LANES`, `HORIZONS` and
+`OPEN_LANES` in `tools/build-roadmap.py`.
 
 ## The assurance questions spreadsheet
 

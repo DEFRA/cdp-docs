@@ -1,0 +1,181 @@
+# The CDP roadmap. Edit this file, not the board in roadmap.md, which is generated from it.
+#
+# Each item needs:
+#   title     what teams will be able to do, not the project's name
+#   lane      tooling | features | core
+#   horizon   now | next | later | done    (done moves it to "Recently delivered")
+# And can have:
+#   outcome   one sentence: what changes for teams
+#   status    available | in-progress    (shows a coloured label. Leave out if work hasn't started)
+#   link      a page in this guide, from the docs folder. What to do until it arrives or, once it's
+#             available or done, how to use it
+#
+# This site can be read outside the CDP team, so leave out anything that shouldn't be.
+
+reviewed: 2026-12-22   # change this at every monthly review, even if nothing moved
+
+items:
+  # Quality of Life and Tooling
+  - title: Self-service alert promotion
+    lane: tooling
+    horizon: now
+    status: available
+    link: engineers/operate/metrics-and-alerts.md#build-dashboards-and-alerts
+
+  - title: ServiceNow integration
+    lane: tooling
+    horizon: now
+    status: available
+    link: engineers/release/deploy.md#release-to-production
+
+  - title: Self-service SQS redrives and purge
+    lane: tooling
+    horizon: now
+    status: available
+    link: engineers/build/send-and-receive-messages.md#handle-failed-messages
+
+  - title: GUI-based database tools through the terminal
+    lane: tooling
+    horizon: now
+    status: available
+
+  - title: Self-service request status viewer
+    lane: tooling
+    horizon: now
+    status: available
+
+  - title: Performance analytics built into templates
+    lane: tooling
+    horizon: now
+    status: available
+
+  - title: Docs refresh, stage 2
+    lane: tooling
+    horizon: now
+    status: available
+
+  - title: Skill for teams to pre-check their platform readiness review
+    lane: tooling
+    horizon: now
+    status: in-progress
+    link: shared/going-live.md#how-to-prepare
+
+  - title: Scheduled scale to zero, version 1
+    lane: tooling
+    horizon: next
+
+  - title: Docs refresh, stage 3
+    lane: tooling
+    horizon: next
+
+  - title: Default alerts when a service is created
+    lane: tooling
+    horizon: next
+    link: engineers/operate/metrics-and-alerts.md#use-the-default-alerts
+
+  - title: Self-service for existing topics and subscriptions
+    lane: tooling
+    horizon: next
+    link: engineers/build/send-and-receive-messages.md
+
+  - title: Self-service vanity URLs
+    lane: tooling
+    horizon: next
+    link: engineers/release/put-your-service-on-the-internet.md#get-a-vanity-url
+
+  # Additional Features, Patterns and Integration
+  - title: A better way to import data to CDP
+    lane: features
+    horizon: now
+    status: in-progress
+    link: engineers/build/use-postgresql.md#import-existing-data
+
+  - title: Better support for AI-enabled teams
+    lane: features
+    horizon: now
+    status: in-progress
+    outcome: Includes the readiness review skill, the Claude App Gateway proof of concept, and the CDP knowledge base bot.
+
+  - title: Claude App Gateway proof of concept
+    lane: features
+    horizon: now
+    status: available
+
+  - title: "Pattern for tenant-managed Cognito credentials: creating and retrieving them"
+    lane: features
+    horizon: now
+    status: in-progress
+    link: engineers/build/manage-api-credentials.md
+
+  - title: External-facing API Hub, version 1
+    lane: features
+    horizon: now
+    status: in-progress
+    link: engineers/build/publish-an-api.md#publish-your-documentation
+
+  - title: CDP knowledge base bot, 'Philbot'
+    lane: features
+    horizon: next
+    status: in-progress
+
+  - title: Platform readiness review built into the Portal
+    lane: features
+    horizon: next
+    link: shared/going-live.md#platform-readiness-review
+
+  - title: "'Dead-O-Meter'"
+    lane: features
+    horizon: next
+
+  - title: Pattern for simple static content sites
+    lane: features
+    horizon: next
+    link: architects/reference-architectures.md
+
+  # Core Platform Work
+  - title: Mitigation of GitHub Actions minutes limits
+    lane: core
+    horizon: now
+    status: available
+
+  - title: Dedicated Redis capability
+    lane: core
+    horizon: now
+    status: in-progress
+    link: engineers/build/use-redis.md
+
+  - title: Platform scaling review
+    lane: core
+    horizon: now
+    status: in-progress
+
+  - title: Metrics cost-saving review
+    lane: core
+    horizon: now
+    status: available
+
+  - title: Platform maintenance, bug fixes and support
+    lane: core
+    horizon: now
+
+  - title: Support for AI Labs work
+    lane: core
+    horizon: now
+
+  - title: Alert naming and full workflow restructuring
+    lane: core
+    horizon: next
+    status: in-progress
+    link: engineers/operate/metrics-and-alerts.md
+
+  - title: Platform maintenance, bug fixes and support
+    lane: core
+    horizon: next
+
+  - title: Support for AI Labs work
+    lane: core
+    horizon: next
+
+  - title: Platform maintenance, bug fixes and support
+    lane: core
+    horizon: later

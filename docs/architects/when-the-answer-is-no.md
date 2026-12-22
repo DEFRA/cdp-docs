@@ -113,9 +113,9 @@ everyone. "We need an SFTP server" can only lead to yes or no.
 
 To raise one, start a conversation in
 [#cdp-support](https://defra-digital-team.slack.com/archives/C05UJ3SE5C6), or email
-[cdpteam@defra.gov.uk](mailto:cdpteam@defra.gov.uk) if you're still deciding whether to use CDP. Ask whether
-it's already on the CDP roadmap first: your need may already be planned. The CDP team updates the roadmap monthly,
-for its drop-in sessions.
+[cdpteam@defra.gov.uk](mailto:cdpteam@defra.gov.uk) if you're still deciding whether to use CDP. Check
+the [roadmap](../roadmap.md) first: your need may already be planned. The CDP team updates the roadmap monthly, for its
+drop-in sessions.
 
 > [!IMPORTANT]
 > **Raise needs early,** in discovery or alpha, not when you're preparing to go live. A capability that arrives for

@@ -12,7 +12,7 @@ This page covers running the site on your machine and testing a change. To write
 | Path | Holds |
 | --- | --- |
 | `docs/` | The pages, one Markdown file each. This is the only folder you edit to change content |
-| `docs/tools/` | Scripts that generate the page footers and the assurance questions spreadsheet |
+| `docs/tools/` | Scripts that generate the page footers, the assurance questions spreadsheet, and the roadmap board |
 | `site-theme/` | The GOV.UK colours and fonts (`govuk.css`), the script that makes diagrams expandable (`expand-diagrams.js`), and the script that stops the left-hand menu jumping between pages (`keep-menu-still.js`) |
 | `mkdocs.yml` | The site settings and the menu |
 | `mkdocs_hooks.py` | Build steps that give each role its own copy of shared pages, and keep diagram source out of search |
@@ -97,8 +97,10 @@ Run these before you commit. Together they take a few seconds.
     - a link to a section that doesn't exist, such as `logs.md#no-such-section`
     - a page that isn't in the menu in `mkdocs.yml`
     - a broken setting
+    - a mistake in `docs/roadmap.yml`, such as an unknown lane
 
-    The build also regenerates `docs/security/assurance-questions.csv` from its page.
+    The build also regenerates `docs/security/assurance-questions.csv` from its page, and the board in
+    `docs/roadmap.md` from `docs/roadmap.yml`.
 
     **Check it worked:** the last line is `Documentation built in …` and the command exits without an error.
 
@@ -106,7 +108,7 @@ Run these before you commit. Together they take a few seconds.
     - Diagrams draw, rather than showing an error, and their colours follow the key on the start page.
     - The page is in the right place in the menu, and reads well.
 
-If the footers or the spreadsheet changed, commit them with your change.
+If the footers, the spreadsheet or the roadmap changed, commit them with your change.
 
 ## Update the tools
 

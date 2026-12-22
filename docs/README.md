@@ -27,6 +27,8 @@ These pages apply to every role. Each role's path tells you which ones to read, 
 | [Costs](shared/costs.md) | What you're charged for, examples, and out-of-hours fees |
 | [Going live](shared/going-live.md) | Readiness review, penetration testing, and other steps before live traffic |
 
+To see what the CDP team is working on next, check the [Roadmap](roadmap.md).
+
 ```mermaid
 flowchart LR
     W["🧭 What is CDP?"] --> AR["🏛️ Architects"]

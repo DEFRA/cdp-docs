@@ -43,7 +43,7 @@ the other side of a principle above, not a shortcoming.
 | A managed service that watches yours | The tools are provided; watching is your job | Tune your alerts, and agree who responds. See [Use metrics and alerts](../engineers/operate/metrics-and-alerts.md) |
 | Private by default | Open by default, controlled where it matters | Keep secrets out of code. Ask the CDP team if a repository genuinely needs to be private |
 | A way around your own responsibilities | Trusted to deploy, responsible for governance | Follow your business area's change control, and manage your [costs](costs.md) |
-| Finished | An honest, evolving platform | Ask about the CDP roadmap, updated monthly for the CDP team's drop-in sessions, and raise needs early |
+| Finished | An honest, evolving platform | Check the [roadmap](../roadmap.md), updated monthly for the CDP team's drop-in sessions, and raise needs early |
 
 ## Is CDP right for you?
 

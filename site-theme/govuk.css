@@ -223,3 +223,92 @@ body.diagram-is-expanded {
 .md-typeset .cdp-mark { font-weight: 700; }
 .md-typeset .cdp-mark--yes { color: var(--govuk-green); }
 .md-typeset .cdp-mark--no  { color: var(--govuk-red); }
+
+/* Roadmap board (see docs/tools/build-roadmap.py). Each lane is a bar that opens to show its time ranges as columns.
+   The first rule undoes Material's callout styling for <details>. */
+.md-typeset .roadmap details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.7rem;
+}
+.md-typeset .roadmap summary { margin: 0; }
+.md-typeset .roadmap summary::before { display: none; }
+.md-typeset .roadmap summary:hover { text-decoration: underline; }
+.md-typeset .roadmap summary:focus-visible { outline: 3px solid var(--govuk-focus); }
+.md-typeset .roadmap details.roadmap__lane { margin-bottom: 0.6rem; border: 1px solid var(--govuk-border); }
+.md-typeset .roadmap__lane > summary {
+  padding: 0.7rem 2rem 0.7rem 0.8rem;
+  background: #d2e2f1;  /* blue tint-80, as other table headers */
+  font-size: 0.85rem;
+}
+.md-typeset .roadmap__lane > summary::after { top: 0.9rem; right: 0.7rem; }
+.md-typeset .roadmap__counts { margin-left: 0.6rem; font-size: 0.7rem; font-weight: 400; white-space: nowrap; }
+.md-typeset .roadmap .roadmap__columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.md-typeset .roadmap__column { padding: 0.6rem; background: var(--govuk-blue-tint-95); }
+.md-typeset .roadmap__column + .roadmap__column { border-left: 1px solid var(--govuk-border); }
+.md-typeset .roadmap__horizon {
+  margin: -0.6rem -0.6rem 0.6rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--govuk-blue);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.md-typeset .roadmap__period { margin-left: 0.3rem; font-size: 0.65rem; font-weight: 400; }
+.md-typeset ul.roadmap__items { list-style: none; margin: 0; padding: 0; }
+.md-typeset ul.roadmap__items li.roadmap__item {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--govuk-border);
+  border-left: 4px solid var(--govuk-blue);
+  background: #ffffff;
+}
+.md-typeset ul.roadmap__items li.roadmap__item:last-child { margin-bottom: 0; }
+.md-typeset .roadmap__item > * { display: block; }
+.md-typeset .roadmap__item > * + * { margin-top: 0.25rem; }
+/* Status labels. The emoji are added here, not in the page, so they keep their colour: mkdocs_hooks.py greys or redraws
+   emoji in page text. The empty text after the slash stops screen readers reading out the emoji before the label. */
+.md-typeset .roadmap__status {
+  width: fit-content;
+  padding: 0.05rem 0.4rem;
+  color: var(--govuk-text);
+  font-weight: 700;
+}
+.md-typeset .roadmap__status--available { background: #cfe4dc; }    /* green tint-80 */
+.md-typeset .roadmap__status--in-progress { background: #fff7bf; }  /* pale yellow */
+.md-typeset .roadmap__status--available::before { content: "✅ "; content: "✅ " / ""; }
+.md-typeset .roadmap__status--in-progress::before { content: "🚧 "; content: "🚧 " / ""; }
+.md-typeset .roadmap__empty { margin: 0; color: var(--govuk-secondary-text); }
+.md-typeset .roadmap-done { font-size: 0.7rem; }
+.md-typeset .roadmap-done ul.roadmap__items li.roadmap__item { border-left-color: var(--govuk-green); }
+
+/* Lanes glide open and closed, and their contents fade in and settle. Browsers that can't animate to a natural height
+   open the lane at once, and readers who ask their device for less motion get no animation. */
+.md-typeset .roadmap__lane > summary { transition: background-color 200ms; }
+.md-typeset .roadmap__lane > summary:hover { background: #bbd4ea; }  /* blue tint-70 */
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .roadmap__lane { interpolate-size: allow-keywords; }
+  .md-typeset .roadmap__lane::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 350ms cubic-bezier(0.2, 0, 0, 1), opacity 250ms ease-out,
+      content-visibility 350ms allow-discrete;
+  }
+  .md-typeset .roadmap__lane[open]::details-content { block-size: auto; opacity: 1; }
+  .md-typeset .roadmap__lane .roadmap__items { transform: translateY(-0.5rem); transition: transform 350ms cubic-bezier(0.2, 0, 0, 1); }
+  .md-typeset .roadmap__lane[open] .roadmap__items { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .roadmap__lane > summary, .md-typeset .roadmap__lane > summary::after { transition: none; }
+}
+
+/* Too narrow for three columns: stack a lane's time ranges. */
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .roadmap .roadmap__columns { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .roadmap__column + .roadmap__column { border-left: 0; }
+  .md-typeset .roadmap__counts { display: block; margin-left: 0; }
+}

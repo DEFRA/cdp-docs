@@ -19,6 +19,7 @@ import os
 import posixpath
 import re
 
+from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File
 
 _nav = None
@@ -89,13 +90,23 @@ THEME_JS = os.path.join(os.path.dirname(__file__), 'site-theme', 'expand-diagram
 MENU_JS = os.path.join(os.path.dirname(__file__), 'site-theme', 'keep-menu-still.js')
 
 
-def on_pre_build(config):
-    """Regenerate the assurance questions spreadsheet from its page, so the download always matches."""
+def _run_tool(name):
+    """Run build() in a script from docs/tools."""
     spec = importlib.util.spec_from_file_location(
-        'build_csv', os.path.join(os.path.dirname(__file__), 'docs', 'tools', 'build-csv.py'))
+        name.replace('-', '_'), os.path.join(os.path.dirname(__file__), 'docs', 'tools', f'{name}.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.build()
+
+
+def on_pre_build(config):
+    """Regenerate the assurance questions spreadsheet from its page, and the roadmap board from roadmap.yml, so they
+    always match."""
+    _run_tool('build-csv')
+    try:
+        _run_tool('build-roadmap')
+    except ValueError as error:  # a mistake in roadmap.yml: show the message without a traceback
+        raise PluginError(str(error)) from error
 
 
 def on_files(files, config):

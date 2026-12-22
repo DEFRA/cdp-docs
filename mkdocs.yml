@@ -6,6 +6,7 @@ use_directory_urls: true
 
 exclude_docs: |
   tools/
+  roadmap.yml
 
 not_in_nav: |
   MAINTAINING.md
@@ -179,3 +180,4 @@ nav:
       - 📖 Reference:
           - security/data-protection-statement.md
           - security/jargon-buster.md
+  - 🗺️ Roadmap: roadmap.md
