@@ -14,6 +14,7 @@ sidebar can only hold a page in one place, so at build time this hook:
 Paths come from PATHS in docs/tools/build-nav.py, so there's one list to maintain.
 """
 
+import hashlib
 import importlib.util
 import os
 import posixpath
@@ -109,14 +110,24 @@ def on_pre_build(config):
         raise PluginError(str(error)) from error
 
 
+def _add_asset(files, config, setting, name, source):
+    """Publish `source` as `name` with a fingerprint of its contents added, such as assets/extra.1a2b3c4d.css, and point
+    the entry for `name` in mkdocs.yml at it. Without this, a browser that has kept the old file pairs it with the new
+    pages after a release, and new parts of the site appear unstyled."""
+    with open(source, encoding='utf-8') as f:
+        content = f.read()
+    stem, extension = posixpath.splitext(name)
+    hashed = f'{stem}.{hashlib.sha256(content.encode()).hexdigest()[:8]}{extension}'
+    entries = config[setting]
+    entries[[str(entry) for entry in entries].index(name)] = hashed  # keep its place: scripts load in this order
+    files.append(File.generated(config, hashed, content=content))
+
+
 def on_files(files, config):
     _load_paths()
-    with open(THEME_CSS, encoding='utf-8') as f:
-        files.append(File.generated(config, 'assets/extra.css', content=f.read()))
-    with open(THEME_JS, encoding='utf-8') as f:
-        files.append(File.generated(config, 'assets/expand-diagrams.js', content=f.read()))
-    with open(MENU_JS, encoding='utf-8') as f:
-        files.append(File.generated(config, 'assets/keep-menu-still.js', content=f.read()))
+    _add_asset(files, config, 'extra_css', 'assets/extra.css', THEME_CSS)
+    _add_asset(files, config, 'extra_javascript', 'assets/expand-diagrams.js', THEME_JS)
+    _add_asset(files, config, 'extra_javascript', 'assets/keep-menu-still.js', MENU_JS)
     docs = config['docs_dir']
     for (role, original), copy in COPIES.items():
         with open(os.path.join(docs, original), encoding='utf-8') as f:
