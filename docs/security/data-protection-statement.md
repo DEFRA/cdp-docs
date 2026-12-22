@@ -16,7 +16,7 @@ and the commitments below are what it provides.
 - Processing is limited to what's needed to run tenant services, such as storage, retrieval, indexing, and analysis.
 - Non-production environments use test or anonymised data, unless the data controller has agreed otherwise.
 
-What the platform provides is described in [How CDP works](../shared/how-cdp-works.md).
+What the platform provides is described in [How CDP works](../onboarding/how-cdp-works.md).
 
 ## Access controls and security
 
@@ -31,7 +31,7 @@ What the platform provides is described in [How CDP works](../shared/how-cdp-wor
 
 | Record | Kept for |
 | --- | --- |
-| Application logs | See [How long logs are kept](../engineers/operate/logs.md#how-long-logs-are-kept) |
+| Application logs | See [How long logs are kept](../build/operate/logs.md#how-long-logs-are-kept) |
 | Vulnerability reports from platform IT Health Checks | 12 months |
 | Audit records, including break-glass approvals and access | 7 years, to meet government compliance standards |
 

@@ -25,7 +25,7 @@ Plain-English meanings for the technical terms in the security pages.
 | **DPIA** | Data protection impact assessment: a document that identifies the risks a service poses to people's personal data, and how they're reduced |
 | **Encryption at rest** | Stored data is scrambled, so it's unreadable without the key, for example if a disk were stolen |
 | **Encryption in transit** | Data is scrambled while it travels between systems, so it can't be read if intercepted |
-| **Environment** | A separate copy of the platform for one stage of work. CDP has five: `dev` and `test` for building, `perf-test` for load testing, `ext-test` for testing with outside organisations, and `prod` for live use |
+| **Environment** | A separate copy of the same platform. CDP has five, and only `prod` is live. The others, `dev`, `test`, `perf-test`, and `ext-test`, are named by convention. They aren't stages on the way to production. Teams do most of their testing on their own machines |
 | **IAM** | Identity and access management: the AWS rules that control exactly what each person or service can do |
 | **ITHC** | IT Health Check: a government-standard security test of a system by approved testers |
 | **Logs** | Records a service writes as it runs, used to understand and fix problems |

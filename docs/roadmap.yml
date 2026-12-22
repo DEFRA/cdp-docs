@@ -20,19 +20,19 @@ items:
     lane: tooling
     horizon: now
     status: available
-    link: engineers/operate/metrics-and-alerts.md#build-dashboards-and-alerts
+    link: build/operate/metrics-and-alerts.md#build-dashboards-and-alerts
 
   - title: ServiceNow integration
     lane: tooling
     horizon: now
     status: available
-    link: engineers/release/deploy.md#release-to-production
+    link: build/release/deploy.md#release-to-production
 
   - title: Self-service SQS redrives and purge
     lane: tooling
     horizon: now
     status: available
-    link: engineers/build/send-and-receive-messages.md#handle-failed-messages
+    link: build/develop/send-and-receive-messages.md#handle-failed-messages
 
   - title: GUI-based database tools through the terminal
     lane: tooling
@@ -58,7 +58,7 @@ items:
     lane: tooling
     horizon: now
     status: in-progress
-    link: shared/going-live.md#how-to-prepare
+    link: onboarding/going-live.md#how-to-prepare
 
   - title: Scheduled scale to zero, version 1
     lane: tooling
@@ -71,24 +71,24 @@ items:
   - title: Default alerts when a service is created
     lane: tooling
     horizon: next
-    link: engineers/operate/metrics-and-alerts.md#use-the-default-alerts
+    link: build/operate/metrics-and-alerts.md#use-the-default-alerts
 
   - title: Self-service for existing topics and subscriptions
     lane: tooling
     horizon: next
-    link: engineers/build/send-and-receive-messages.md
+    link: build/develop/send-and-receive-messages.md
 
   - title: Self-service vanity URLs
     lane: tooling
     horizon: next
-    link: engineers/release/put-your-service-on-the-internet.md#get-a-vanity-url
+    link: build/release/put-your-service-on-the-internet.md#get-a-vanity-url
 
   # Additional Features, Patterns and Integration
   - title: A better way to import data to CDP
     lane: features
     horizon: now
     status: in-progress
-    link: engineers/build/use-postgresql.md#import-existing-data
+    link: build/develop/use-postgresql.md#import-existing-data
 
   - title: Better support for AI-enabled teams
     lane: features
@@ -105,13 +105,13 @@ items:
     lane: features
     horizon: now
     status: in-progress
-    link: engineers/build/manage-api-credentials.md
+    link: build/develop/manage-api-credentials.md
 
   - title: External-facing API Hub, version 1
     lane: features
     horizon: now
     status: in-progress
-    link: engineers/build/publish-an-api.md#publish-your-documentation
+    link: build/develop/publish-an-api.md#publish-your-documentation
 
   - title: CDP knowledge base bot, 'Philbot'
     lane: features
@@ -121,7 +121,7 @@ items:
   - title: Platform readiness review built into the Portal
     lane: features
     horizon: next
-    link: shared/going-live.md#platform-readiness-review
+    link: onboarding/going-live.md#platform-readiness-review
 
   - title: "'Dead-O-Meter'"
     lane: features
@@ -130,7 +130,7 @@ items:
   - title: Pattern for simple static content sites
     lane: features
     horizon: next
-    link: architects/reference-architectures.md
+    link: architecture/reference-architectures.md
 
   # Core Platform Work
   - title: Mitigation of GitHub Actions minutes limits
@@ -142,7 +142,7 @@ items:
     lane: core
     horizon: now
     status: in-progress
-    link: engineers/build/use-redis.md
+    link: build/develop/use-redis.md
 
   - title: Platform scaling review
     lane: core
@@ -166,7 +166,7 @@ items:
     lane: core
     horizon: next
     status: in-progress
-    link: engineers/operate/metrics-and-alerts.md
+    link: build/operate/metrics-and-alerts.md
 
   - title: Platform maintenance, bug fixes and support
     lane: core

@@ -10,7 +10,6 @@ exclude_docs: |
 
 not_in_nav: |
   MAINTAINING.md
-  shared/
 
 hooks:
   - mkdocs_hooks.py
@@ -72,103 +71,97 @@ markdown_extensions:
 plugins:
   - search
 
-# Each role tab follows that role's reading path (PATHS in docs/tools/build-nav.py).
-# Pages from other folders, such as architects/what-is-cdp.md, are copies the hook makes at build time.
+# Each tab follows its reading path (PATHS in docs/tools/build-nav.py), and its pages are in the folder of the same name.
+# A page that's also on another tab's path, such as security/what-is-cdp.md, is a copy the hook makes at build time.
 nav:
   - 🚀 Start here: README.md
-  - 🏛️ Architects:
-      - architects/README.md
-      - architects/what-is-cdp.md
-      - architects/how-cdp-works.md
-      - architects/principles.md
-      - architects/building-blocks.md
-      - architects/design-rules.md
-      - architects/when-the-answer-is-no.md
-      - architects/reference-architectures.md
-      - architects/architecture-checklist.md
-      - architects/service-assessments.md
-      - architects/going-live.md
+  - 👋 Onboarding:
+      - onboarding/README.md
+      - onboarding/what-is-cdp.md
+      - onboarding/how-cdp-works.md
+      - onboarding/principles.md
+      - onboarding/when-the-answer-is-no.md
+      - onboarding/onboard-your-team.md
+      - onboarding/shared-responsibility.md
+      - onboarding/costs.md
+      - onboarding/service-assessments.md
+      - onboarding/going-live.md
+  - 💻 Build:
+      - build/README.md
+      - build/design-rules.md
+      - build/platform-requirements.md
+      - build/first-service.md
+      - 🔨 Develop:
+          - build/develop/configure-your-service.md
+          - build/develop/store-data.md
+          - build/develop/use-mongodb.md
+          - build/develop/use-postgresql.md
+          - build/develop/use-redis.md
+          - build/develop/use-s3-buckets.md
+          - build/develop/call-other-cdp-services.md
+          - build/develop/publish-an-api.md
+          - build/develop/manage-api-credentials.md
+          - build/develop/call-services-outside-cdp.md
+          - build/develop/send-and-receive-messages.md
+          - build/develop/sign-in-users.md
+          - build/develop/accept-file-uploads.md
+          - build/develop/run-scheduled-jobs.md
+          - build/develop/use-ai-models.md
+          - build/develop/build-a-prototype.md
+      - 🧪 Test:
+          - build/test/test-locally.md
+          - build/test/journey-tests.md
+          - build/test/performance-tests.md
+          - build/test/scan-your-code.md
+      - 🚢 Release:
+          - build/release/deploy.md
+          - build/release/put-your-service-on-the-internet.md
+      - 🩺 Operate:
+          - build/operate/troubleshoot.md
+          - build/operate/logs.md
+          - build/operate/metrics-and-alerts.md
+          - build/operate/be-on-call.md
+          - build/operate/use-cdp-terminal.md
+          - build/operate/inspect-data.md
+          - build/operate/audit-events.md
+      - 📋 Reference:
+          - build/reference/environment-variables.md
+          - build/reference/limits.md
+          - build/reference/database-red-lines.md
+          - build/reference/log-fields.md
+          - build/reference/templates.md
+          - build/reference/common-questions.md
+  - 🏛️ Architecture:
+      - architecture/README.md
+      - architecture/building-blocks.md
+      - architecture/design-rules.md
+      - architecture/when-the-answer-is-no.md
+      - architecture/reference-architectures.md
+      - architecture/architecture-checklist.md
       - 🧩 Patterns:
           - Core service shapes:
-              - architects/patterns/frontend-only.md
-              - architects/patterns/frontend-backend-mongo.md
-              - architects/patterns/separate-ingestion-service.md
-              - architects/patterns/frontend-session-state.md
+              - architecture/patterns/frontend-only.md
+              - architecture/patterns/frontend-backend-mongo.md
+              - architecture/patterns/separate-ingestion-service.md
+              - architecture/patterns/frontend-session-state.md
           - Users and authentication:
-              - architects/patterns/public-users-defra-id.md
-              - architects/patterns/internal-users-entra-id.md
-              - architects/patterns/public-and-internal-frontends.md
-              - architects/patterns/service-to-service-authentication.md
-              - architects/patterns/machine-clients-cognito.md
+              - architecture/patterns/public-users-defra-id.md
+              - architecture/patterns/internal-users-entra-id.md
+              - architecture/patterns/public-and-internal-frontends.md
+              - architecture/patterns/service-to-service-authentication.md
+              - architecture/patterns/machine-clients-cognito.md
           - Asynchronous work and data:
-              - architects/patterns/publish-subscribe.md
-              - architects/patterns/long-running-work.md
-              - architects/patterns/scheduled-tasks.md
-              - architects/patterns/file-upload.md
-              - architects/patterns/relational-database.md
+              - architecture/patterns/publish-subscribe.md
+              - architecture/patterns/long-running-work.md
+              - architecture/patterns/scheduled-tasks.md
+              - architecture/patterns/file-upload.md
+              - architecture/patterns/relational-database.md
           - Integration and the edge:
-              - architects/patterns/outbound-calls-via-proxy.md
-              - architects/patterns/public-vanity-url.md
-              - architects/patterns/api-gateway.md
-              - architects/patterns/dynamics-dataverse.md
-              - architects/patterns/bedrock-ai.md
-  - 👥 Delivery Leads:
-      - delivery-leads/README.md
-      - delivery-leads/what-is-cdp.md
-      - delivery-leads/principles.md
-      - delivery-leads/when-the-answer-is-no.md
-      - delivery-leads/onboard-your-team.md
-      - delivery-leads/shared-responsibility.md
-      - delivery-leads/costs.md
-      - delivery-leads/service-assessments.md
-      - delivery-leads/going-live.md
-  - 💻 Engineers:
-      - engineers/README.md
-      - engineers/what-is-cdp.md
-      - engineers/how-cdp-works.md
-      - engineers/design-rules.md
-      - engineers/platform-requirements.md
-      - engineers/first-service.md
-      - 🔨 Build:
-          - engineers/build/configure-your-service.md
-          - engineers/build/store-data.md
-          - engineers/build/use-mongodb.md
-          - engineers/build/use-postgresql.md
-          - engineers/build/use-redis.md
-          - engineers/build/use-s3-buckets.md
-          - engineers/build/call-other-cdp-services.md
-          - engineers/build/publish-an-api.md
-          - engineers/build/manage-api-credentials.md
-          - engineers/build/call-services-outside-cdp.md
-          - engineers/build/send-and-receive-messages.md
-          - engineers/build/sign-in-users.md
-          - engineers/build/accept-file-uploads.md
-          - engineers/build/run-scheduled-jobs.md
-          - engineers/build/use-ai-models.md
-          - engineers/build/build-a-prototype.md
-      - 🧪 Test:
-          - engineers/test/test-locally.md
-          - engineers/test/journey-tests.md
-          - engineers/test/performance-tests.md
-          - engineers/test/scan-your-code.md
-      - 🚢 Release:
-          - engineers/release/deploy.md
-          - engineers/release/put-your-service-on-the-internet.md
-      - 🩺 Operate:
-          - engineers/operate/troubleshoot.md
-          - engineers/operate/logs.md
-          - engineers/operate/metrics-and-alerts.md
-          - engineers/operate/be-on-call.md
-          - engineers/operate/use-cdp-terminal.md
-          - engineers/operate/inspect-data.md
-          - engineers/operate/audit-events.md
-      - 📋 Reference:
-          - engineers/reference/environment-variables.md
-          - engineers/reference/limits.md
-          - engineers/reference/database-red-lines.md
-          - engineers/reference/log-fields.md
-          - engineers/reference/templates.md
-          - engineers/reference/common-questions.md
+              - architecture/patterns/outbound-calls-via-proxy.md
+              - architecture/patterns/public-vanity-url.md
+              - architecture/patterns/api-gateway.md
+              - architecture/patterns/dynamics-dataverse.md
+              - architecture/patterns/bedrock-ai.md
   - 🛡️ Security & Assurance:
       - security/README.md
       - security/what-is-cdp.md

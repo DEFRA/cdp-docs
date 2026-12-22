@@ -32,12 +32,12 @@ It assumes no technical background, and explains every technical term it uses.
 
 | Step | Page | You'll come away knowing |
 | --- | --- | --- |
-| 1️⃣ | [What is CDP?](../shared/what-is-cdp.md) | What CDP is, and what kinds of service it hosts |
-| 2️⃣ | [Shared responsibility](../shared/shared-responsibility.md) | Which work belongs to CDP, and which to each tenant team |
+| 1️⃣ | [What is CDP?](../onboarding/what-is-cdp.md) | What CDP is, and what kinds of service it hosts |
+| 2️⃣ | [Shared responsibility](../onboarding/shared-responsibility.md) | Which work belongs to CDP, and which to each tenant team |
 | 3️⃣ | [Security posture](security-posture.md) | Every security control, who's responsible for it, and where the evidence is |
 | 4️⃣ | [Assurance questions](assurance-questions.md) | Ready answers to the questions security questionnaires usually ask |
-| 5️⃣ | [Service assessments](../shared/service-assessments.md) | How CDP supports Service Standard point 9: security and privacy |
-| 6️⃣ | [Going live](../shared/going-live.md) | The checks before a service goes live, including penetration testing |
+| 5️⃣ | [Service assessments](../onboarding/service-assessments.md) | How CDP supports Service Standard point 9: security and privacy |
+| 6️⃣ | [Going live](../onboarding/going-live.md) | The checks before a service goes live, including penetration testing |
 
 New to the jargon? Keep the [jargon buster](jargon-buster.md) open as you read.
 
@@ -73,4 +73,4 @@ You've covered how CDP secures services, and where the tenant team's work begins
 
 ---
 
-🛡️ ▶️ **Start the Security and Assurance path:** [What is CDP?](../shared/what-is-cdp.md) · 🏠 [Start here](../README.md)
+🛡️ ▶️ **Start the Security and Assurance path:** [What is CDP?](../onboarding/what-is-cdp.md) · 🏠 [Start here](../README.md)
