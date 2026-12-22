@@ -4,7 +4,7 @@ H2,Hosting and data location,Is data stored outside the UK?,No. Personal data is
 H3,Hosting and data location,Who is the hosting provider?,"AWS, under Defra's own AWS accounts. CDP is built and run by Defra's CDP platform team",CDP
 H4,Hosting and data location,Is the hosting shared with other services?,"Yes. CDP is a shared platform, but each service has its own database, identity, and secret store, and no service can reach another's data",CDP
 H5,Hosting and data location,Are environments separated?,"Yes. Each environment (dev, test, perf-test, ext-test, prod) is a separate AWS account and network",CDP
-H6,Hosting and data location,How is the infrastructure built and changed?,"Entirely as code, reviewed in GitHub and applied automatically. Nothing is changed by hand, and changes are tested in lower environments first",CDP
+H6,Hosting and data location,How is the infrastructure built and changed?,"Entirely as code, reviewed in GitHub and applied automatically. Nothing is changed by hand, and changes are tested in non-production environments first",CDP
 D1,Data protection,Who is the data controller?,The service's owning team and business area. CDP processes data on the controller's behalf,Tenant
 D2,Data protection,"What personal data does the service collect, and why?",Only the tenant team can say. It should be in the data protection impact assessment,Tenant
 D3,Data protection,Has a data protection impact assessment been done?,Only the tenant team can say,Tenant

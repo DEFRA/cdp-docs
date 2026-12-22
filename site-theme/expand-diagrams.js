@@ -3,9 +3,11 @@
 // 1. Expandable diagrams: click a Mermaid diagram, or the "Expand diagram" button under it, to see it full screen.
 // 2. Key colours in sequence diagrams: participants sit in `box rgb(...)` bands coloured from the diagram key in
 //    README.md. Material paints every band one colour, so KEY_CSS gives each band its own colour back.
+// 3. Icons in sequence diagrams: a participant named `icon:sqs SQS` gets that icon from site-theme/icons above its name.
+//    Flowchart icons are put in by mkdocs_hooks.py, but sequence diagrams can't hold images until they're drawn.
 //
 // Material draws each diagram inside a closed shadow root, which page scripts can't reach. This script asks for open
-// shadow roots instead, so it can add KEY_CSS, and so the expanded view can lift the diagram's width limit and scale it
+// shadow roots instead, so it can add KEY_CSS and icons, and so the expanded view can lift the diagram's width limit and scale it
 // to fill the screen. It must load before Mermaid renders, which it does: Material fetches Mermaid only after the page
 // has loaded.
 (function () {
@@ -22,9 +24,32 @@
     `rect.rect[fill="${written}"] { fill: ${fill} !important; stroke: ${border} !important; stroke-dasharray: 4; }`
   ).join('\n') + '\nline.actor-line { stroke: #9e9e9e !important; }';
 
-  // Add KEY_CSS to every diagram, and again if Material replaces the diagram's contents.
+  const ICONS = new URL('icons/', document.currentScript.src);
+  const ICON_SIZE = 32;
+
+  // Swap `icon:name ` at the start of each participant's name for the icon, with the name below it.
+  function drawParticipantIcons(root) {
+    root.querySelectorAll('text.actor').forEach((text) => {
+      const [, name, label] = text.textContent.match(/^\s*icon:([a-z0-9-]+)\s+(.*)$/) || [];
+      const box = text.parentNode.querySelector('rect.actor');
+      if (!name || !box) return;
+      const [x, y, width, height] = ['x', 'y', 'width', 'height'].map((key) => Number(box.getAttribute(key)));
+      const image = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+      const place = { href: new URL(`${name}.svg`, ICONS).href, x: x + (width - ICON_SIZE) / 2, y: y + 6,
+        width: ICON_SIZE, height: ICON_SIZE };
+      Object.entries(place).forEach(([key, value]) => image.setAttribute(key, value));
+      text.before(image);
+      const line = text.querySelector('tspan') || text;
+      line.textContent = label;
+      text.setAttribute('y', y + height - 13);
+      line.setAttribute('dy', 0);
+    });
+  }
+
+  // Add KEY_CSS and icons to every diagram, and again if Material replaces the diagram's contents.
   function addKeyStyles(root) {
     const add = () => {
+      drawParticipantIcons(root);
       if (root.querySelector('style[data-diagram-key]')) return;
       const style = document.createElement('style');
       style.dataset.diagramKey = '';

@@ -1,15 +1,15 @@
-"""MkDocs hook: show each role's reading path, in order, under that role's tab.
+"""MkDocs hook: show each tab's reading path, in order, under that tab. A "role" below is a tab with a reading path, named
+by its folder: onboarding/, build/, architecture/ and security/.
 
-The source docs share pages between paths (for example shared/what-is-cdp.md is step 1 for every role). A MkDocs
-sidebar can only hold a page in one place, so at build time this hook:
+Some pages are on more than one path: onboarding/what-is-cdp.md is step 1 of Onboarding and of Security & Assurance. A
+MkDocs sidebar can only hold a page in one place, so at build time this hook:
 
-1. Gives each role its own copy of every page on its path that lives outside the role's folder, such as
-   architects/what-is-cdp.md. Copies exist only in the built site; docs/ is never changed.
-2. Points links on a role's pages at that role's copies, so a reader stays inside their own tab.
-   Links to a shared page from anywhere else go to its canonical copy: the copy in the first role whose path has it.
-   Search finds that copy too, so every result opens with its left-hand menu.
+1. Gives each role its own copy of every page on its path that lives in another folder, such as
+   security/what-is-cdp.md. Copies exist only in the built site; docs/ is never changed.
+2. Points links on a role's pages at that role's copies, so a reader stays inside their own tab. Search and links from
+   anywhere else go to the original.
 3. Keeps only the reader's own row in the "Continue your path" footer.
-4. Keeps diagram source out of search.
+4. Keeps diagram source out of search, and draws product icons in diagrams.
 
 Paths come from PATHS in docs/tools/build-nav.py, so there's one list to maintain.
 """
@@ -22,11 +22,11 @@ import re
 
 from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File
+from mkdocs.utils import get_relative_url
 
 _nav = None
 ROLES = {}      # role folder -> (icon, name, path pages)
 COPIES = {}     # (role folder, original page) -> copy page
-CANONICAL = {}  # shared page -> the one copy that search finds and other links use
 
 
 def _load_paths():
@@ -38,17 +38,12 @@ def _load_paths():
     spec.loader.exec_module(_nav)
     ROLES.clear()
     COPIES.clear()
-    CANONICAL.clear()
     for icon, name, start, pages in _nav.PATHS:
         folder = start.split('/')[0]
         ROLES[folder] = (icon, name, pages)
         for page in pages:
             if not page.startswith(folder + '/'):
                 COPIES[(folder, page)] = f'{folder}/{posixpath.basename(page)}'
-                # Shared pages aren't in the menu, so an original opens with no left-hand column. Search and links
-                # from outside a role go to the copy in the first role whose path has the page instead.
-                if page.startswith('shared/'):
-                    CANONICAL.setdefault(page, COPIES[(folder, page)])
 
 
 LINK = re.compile(r'\]\((?!https?:|mailto:|#)([^)\s#]+\.md)(#[^)]*)?\)')
@@ -58,7 +53,7 @@ def _rewrite(markdown, original, role, new_location):
     """Re-point links in a page from `original`, shown in `role`'s tab at `new_location`."""
     def fix(match):
         target = posixpath.normpath(posixpath.join(posixpath.dirname(original), match.group(1)))
-        target = COPIES.get((role, target)) or CANONICAL.get(target, target)
+        target = COPIES.get((role, target), target)
         rel = posixpath.relpath(target, posixpath.dirname(new_location))
         return f']({rel}{match.group(2) or ""})'
 
@@ -72,7 +67,7 @@ def _rewrite(markdown, original, role, new_location):
         lines = [line for line in foot.splitlines()
                  if not (line.startswith('| ') and not line.startswith('| Your path') and not line.startswith('| ---')
                          and not line.startswith(f'| {icon} '))]
-        foot = '\n'.join(lines).replace('Pick the row for your role:', 'Your next page:')
+        foot = '\n'.join(lines).replace('Pick the row for the section you\'re reading:', 'Your next page:')
         markdown = body + marker + foot + '\n'
     return markdown
 
@@ -89,6 +84,7 @@ def _role_of(src_uri):
 THEME_CSS = os.path.join(os.path.dirname(__file__), 'site-theme', 'govuk.css')
 THEME_JS = os.path.join(os.path.dirname(__file__), 'site-theme', 'expand-diagrams.js')
 MENU_JS = os.path.join(os.path.dirname(__file__), 'site-theme', 'keep-menu-still.js')
+ICONS = os.path.join(os.path.dirname(__file__), 'site-theme', 'icons')
 
 
 def _run_tool(name):
@@ -128,15 +124,15 @@ def on_files(files, config):
     _add_asset(files, config, 'extra_css', 'assets/extra.css', THEME_CSS)
     _add_asset(files, config, 'extra_javascript', 'assets/expand-diagrams.js', THEME_JS)
     _add_asset(files, config, 'extra_javascript', 'assets/keep-menu-still.js', MENU_JS)
+    for name in sorted(os.listdir(ICONS)):
+        with open(os.path.join(ICONS, name), encoding='utf-8') as f:
+            files.append(File.generated(config, f'assets/icons/{name}', content=f.read()))
     docs = config['docs_dir']
     for (role, original), copy in COPIES.items():
         with open(os.path.join(docs, original), encoding='utf-8') as f:
             text = f.read()
-        # Only one copy of each page is in search: the canonical copy of a shared page. Other pages that roles
-        # copy, such as architects/design-rules.md, are in the menu already, so search finds the original.
-        content = _rewrite(text, original, role, copy)
-        if CANONICAL.get(original) != copy:
-            content = '---\nsearch:\n  exclude: true\n---\n\n' + content
+        # Leave copies out of search, so it finds each page once: the original.
+        content = '---\nsearch:\n  exclude: true\n---\n\n' + _rewrite(text, original, role, copy)
         files.append(File.generated(config, copy, content=content))
     return files
 
@@ -156,8 +152,6 @@ def on_page_markdown(markdown, page, config, files):
         page.meta['hide'] = ['navigation']
     if src in COPIES.values():
         return markdown
-    if src in CANONICAL:
-        page.meta['search'] = {'exclude': True}  # search finds its canonical copy, which has the menu
     return _rewrite(markdown, src, _role_of(src), src)
 
 
@@ -225,16 +219,42 @@ def _theme_emoji(html):
     return ''.join(out)
 
 
+DIAGRAM = re.compile(r'<pre class="mermaid">.*?</pre>', re.S)
+ICON_TOKENS = re.compile(r'(?:\bicon:[a-z0-9-]+ )+')
+
+
+def _draw_icons(diagram, page):
+    """Turn `icon:sqs ` at the start of a diagram label into that product's icon, from site-theme/icons. Two in a row sit
+    side by side. The icon goes inside the box, so the box keeps its shape and its colour from the diagram key.
+
+    Sequence diagrams can't hold images, so their names are only checked here: site-theme/expand-diagrams.js draws the
+    icons once Mermaid has drawn the diagram."""
+    def images(match):
+        out = ''
+        for name in re.findall(r'icon:([a-z0-9-]+)', match.group(0)):
+            if not os.path.isfile(os.path.join(ICONS, f'{name}.svg')):
+                raise PluginError(f'{page.file.src_uri}: no icon called "{name}" in site-theme/icons')
+            src = get_relative_url(f'assets/icons/{name}.svg', page.url)
+            # Mermaid stretches images to the width of the label, so fix the size here. The label already names the
+            # product, so the icon needs no text of its own.
+            out += f"&lt;img src='{src}' alt='' style='min-width:48px;max-width:48px;height:48px'&gt;"
+        if 'sequenceDiagram' in diagram:
+            return match.group(0)
+        return f"&lt;span style='display:flex;justify-content:center;gap:6px;margin-bottom:4px'&gt;{out}&lt;/span&gt;"
+    return ICON_TOKENS.sub(images, diagram)
+
+
 def on_page_content(html, page, config, files):
     # A title taken from the page's "# heading" drops its emoji in the menu and the browser tab: a menu of words is
     # quicker to scan, and screen readers don't read out an emoji name before every item. The heading on the page keeps
-    # it. Labels written in mkdocs.yml (the tabs, such as "🚀 Start here", and groups such as "🔨 Build") keep theirs.
+    # it. Labels written in mkdocs.yml (the tabs, such as "🚀 Start here", and groups such as "🔨 Develop") keep theirs.
     if page.title and page.title == page._title_from_render:
         page.title = LEADING_EMOJI.sub('', page.title)
 
     # Keep diagram source out of search. Until the browser draws it, a diagram is its Mermaid source in a
     # <pre class="mermaid"> block, so search would match "classDef" and the like. Material's search skips any element
     # marked data-search-exclude, and builds its index after this hook runs.
+    html = DIAGRAM.sub(lambda match: _draw_icons(match.group(0), page), html)
     html = html.replace('<pre class="mermaid">', '<pre class="mermaid" data-search-exclude>')
     return _theme_emoji(html)
 

@@ -1,7 +1,7 @@
 # Core Delivery Platform guide
 
-The source of the Core Delivery Platform (CDP) guide: one site with a reading path for each role (architects, delivery
-leads, engineers, and security and assurance), built with [MkDocs](https://www.mkdocs.org/) and
+The source of the Core Delivery Platform (CDP) guide: one site with a section for each stage and
+need (onboarding, build, architecture, and security and assurance), built with [MkDocs](https://www.mkdocs.org/) and
 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
 This page covers running the site on your machine and testing a change. To write or change pages, see
@@ -14,8 +14,9 @@ This page covers running the site on your machine and testing a change. To write
 | `docs/` | The pages, one Markdown file each. This is the only folder you edit to change content |
 | `docs/tools/` | Scripts that generate the page footers, the assurance questions spreadsheet, and the roadmap board |
 | `site-theme/` | The GOV.UK colours and fonts (`govuk.css`), the script that makes diagrams expandable (`expand-diagrams.js`), and the script that stops the left-hand menu jumping between pages (`keep-menu-still.js`) |
+| `site-theme/icons/` | The product icons used in diagrams: AWS's from its official icon package, others from Iconify |
 | `mkdocs.yml` | The site settings and the menu |
-| `mkdocs_hooks.py` | Build steps that give each role its own copy of shared pages, and keep diagram source out of search |
+| `mkdocs_hooks.py` | Build steps that give each tab its own copy of the shared pages on its path, and keep diagram source out of search |
 | `pyproject.toml`, `uv.lock` | The Python tools the site needs, at fixed versions |
 | `Dockerfile`, `.dockerignore` | A container that builds the site and serves it on port 3000 |
 | `.site/` | The built site. It's recreated on every build, and isn't committed |

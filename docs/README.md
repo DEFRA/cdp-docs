@@ -4,46 +4,29 @@ CDP is Defra's shared platform for building and running web services and APIs. I
 pipelines, databases, and monitoring every service needs, so your team doesn't build infrastructure. In return, your
 team builds on CDP's supported patterns and runs its own service in production.
 
-## Choose your path
+## Where to go
 
-Everyone starts with the same short introduction, then follows the path for their role.
+New to CDP? Start with **Onboarding**. It introduces the platform for everyone. Then go to the section for what you're
+doing.
 
-| | Path | For | You'll learn |
+| | Section | Use it to | Mostly for |
 | --- | --- | --- | --- |
-| 🏛️ | [Architects](architects/README.md) | Solution and technical architects | What CDP decides for you, and how to design software on it |
-| 👥 | [Delivery Leads](delivery-leads/README.md) | Delivery managers and service owners | What your team takes on, what it costs, and how to plan go-live |
-| 💻 | [Engineers](engineers/README.md) | Developers, testers, and other engineers | How to build, deploy, and run a service |
-| 🛡️ | [Security and Assurance](security/README.md) | Security advisers, assurance and risk teams, data protection officers | How CDP protects services and data, and ready answers for security questionnaires |
-
-## The shared core
-
-These pages apply to every role. Each role's path tells you which ones to read, and in what order.
-
-| Page | Covers |
-| --- | --- |
-| [What is CDP?](shared/what-is-cdp.md) | What CDP gives you, what it doesn't do, and whether it fits your service |
-| [How CDP works](shared/how-cdp-works.md) | Environments, zones, what a service looks like, and how code reaches production |
-| [Shared responsibility](shared/shared-responsibility.md) | What your team owns, and what the CDP team owns |
-| [Costs](shared/costs.md) | What you're charged for, examples, and out-of-hours fees |
-| [Going live](shared/going-live.md) | Readiness review, penetration testing, and other steps before live traffic |
-
-To see what the CDP team is working on next, check the [Roadmap](roadmap.md).
+| 👋 | [Onboarding](onboarding/README.md) | Learn what CDP is, decide whether it fits, set your team up, and plan go-live | Everyone new to CDP, and anyone planning delivery |
+| 💻 | [Build](build/README.md) | Build, test, release, and run a service | Developers, testers, and other engineers |
+| 🏛️ | [Architecture](architecture/README.md) | Design a service: building blocks, design rules, patterns, and reference architectures | Solution and technical architects |
+| 🛡️ | [Security and Assurance](security/README.md) | See how CDP protects services and data, and answer security questionnaires | Security advisers, assurance and risk teams, data protection officers |
+| 🗺️ | [Roadmap](roadmap.md) | See what the CDP team is working on next | Everyone |
 
 ```mermaid
 flowchart LR
-    W["🧭 What is CDP?"] --> AR["🏛️ Architects"]
-    W --> DL["👥 Delivery Leads"]
-    W --> DV["💻 Engineers"]
-    W --> SE["🛡️ Security and Assurance"]
-    AR --> S["📚 Shared core<br/>responsibility, costs,<br/>going live"]
-    DL --> S
-    DV --> S
-    SE --> S
+    O["👋 Onboarding"] --> B["💻 Build"]
+    O --> A["🏛️ Architecture"]
+    O --> S["🛡️ Security and Assurance"]
 
     classDef user fill:#fafafa,stroke:#616161,color:#212121
     classDef fe fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40
-    class W,S user
-    class AR,DL,DV,SE fe
+    class O user
+    class B,A,S fe
 ```
 
 ## How to read this guide
@@ -63,13 +46,14 @@ In tables, 👥 means **your team** and 🛠️ means **the CDP team**.
 ### Architecture diagrams
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 34}}}%%
 flowchart LR
-    U(["👤 User or<br/>external system"]) --> FE["Frontend<br/>(public zone)"]
-    FE --> BE["Backend<br/>(protected zone)"]
-    BE --> D[("Data store")]
-    BE --> Q[/"Queue or topic"/]
-    BE --> P{{"Platform-managed<br/>component"}}
-    P --> X(["External service"])
+    U(["icon:users User"]) -->|"🔒"| FE["icon:ecs-service Frontend"]
+    FE -->|"🔒"| BE["icon:ecs-service Backend"]
+    BE -->|"🔒"| D[("icon:mongodb Data store")]
+    BE -->|"🔒"| Q[/"icon:sns Topic"/]
+    BE -->|"🔒"| P{{"icon:ecs Platform"}}
+    P -->|"🔒"| X(["icon:internet External"])
 
     classDef user fill:#fafafa,stroke:#616161,color:#212121
     classDef fe fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40
@@ -99,11 +83,13 @@ The same colours work in every kind of diagram:
 - **Process diagrams** colour each step by who does it: teal for your team, grey for the CDP team, and amber for
   anyone outside CDP, such as CCoE.
 - **Sequence diagrams** put each participant in a band of its colour.
-- **Zones** are dashed boxes: teal for the public zone, and blue for the protected zone.
+- **Zones** are dashed boxes: teal for the public zone, and blue for the protected zone. Databases and Redis sit outside
+  both.
+- **A padlock (🔒)** on an arrow means the connection is encrypted with TLS.
 
 ## Get help
 
-Before you ask, check [Common questions](engineers/reference/common-questions.md): most questions teams ask already
+Before you ask, check [Common questions](build/reference/common-questions.md): most questions teams ask already
 have an answer in this guide.
 
 | Channel | Where |

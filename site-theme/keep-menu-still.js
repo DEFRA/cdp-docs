@@ -1,9 +1,9 @@
 // Keep the left-hand menu still when you move between pages.
 //
 // On every page load Material scrolls the menu so the current page's link sits in the middle of it. In a long section,
-// such as Engineers > Build, that makes the menu jump each time you click a link low down the list. This script saves
-// how far the menu was scrolled when you leave a page, and puts it back on the next page in the same tab (Engineers,
-// Architects...). It lets Material centre the link only when the link would otherwise be out of sight: on a first
+// such as Build > Develop, that makes the menu jump each time you click a link low down the list. This script saves
+// how far the menu was scrolled when you leave a page, and puts it back on the next page in the same tab (Build,
+// Architecture...). It lets Material centre the link only when the link would otherwise be out of sight: on a first
 // visit, after switching tabs, or when the window has changed size.
 //
 // Material centres the link one animation frame after its script runs. This script loads straight after Material's,

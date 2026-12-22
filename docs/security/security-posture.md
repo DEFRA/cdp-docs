@@ -13,11 +13,11 @@ is the same for every service.
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "18px"}, "flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
-    U(["👤 Internet user"]) --> E["<b>🛡️ Edge</b><br/>DDoS protection, web firewall, bot blocking"]
-    E --> P["<b>🌐 Public zone</b><br/>Websites only. No databases"]
-    P --> R["<b>🔒 Protected zone</b><br/>Services that hold data. No direct internet route"]
-    R --> D[("<b>🗄️ Data</b><br/>UK only, encrypted, one database per service")]
-    R -. "Outbound: blocked unless on the allow list" .-> X["<b>🌍 Outside systems</b>"]
+    U(["icon:users Internet user"]) -->|"🔒"| E["icon:shield icon:waf <b>Edge</b>"]
+    E -->|"🔒"| P["icon:ecs-service <b>Public zone</b><br/>No databases"]
+    P -->|"🔒"| R["icon:ecs-service <b>Protected zone</b><br/>No direct internet route"]
+    R -->|"🔒"| D[("icon:mongodb icon:aurora icon:s3 <b>Data</b><br/>UK only, encrypted")]
+    R -.->|"🔒 allow list only"| X["icon:internet <b>Outside systems</b>"]
 
     classDef user fill:#fafafa,stroke:#616161,color:#212121
     classDef fe fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40
@@ -64,11 +64,11 @@ flowchart TB
 | --- | --- |
 | 🟦 **CDP** | Hosts everything on Amazon Web Services (AWS) in its **London region** only, spread across **three availability zones**. Each zone is one or more physically separate data centres with its own power, cooling, and network, so the platform keeps running if a whole data centre fails |
 | 🟦 **CDP** | Keeps each environment in its own AWS account, separate from the others. There are five: `dev`, `test`, `perf-test`, `ext-test`, and `prod` |
-| 🟦 **CDP** | Defines every part of the platform as code, reviewed in GitHub and applied automatically. Nothing is changed by hand, and every change is tested in lower environments first |
+| 🟦 **CDP** | Defines every part of the platform as code, reviewed in GitHub and applied automatically. Nothing is changed by hand, and every change is tested in non-production environments first |
 | 🟦 **CDP** | Gives AWS console access to platform engineers only. Tenant teams have no AWS credentials or console access |
 | 🟦 **CDP** | Requires **every CDP platform engineer to hold Security Check (SC) clearance** |
 
-📎 **Evidence:** [How CDP works](../shared/how-cdp-works.md).
+📎 **Evidence:** [How CDP works](../onboarding/how-cdp-works.md).
 
 ## Network and perimeter
 
@@ -84,9 +84,9 @@ flowchart TB
 | 🟦 **CDP** | **Staff access:** CDP's internal tools are reached from the Defra network, or through a VPN that needs multi-factor authentication |
 | 🟩 **Tenant** | Lists every outside system its service calls, so each can be added to the allow list, and chooses whether its API needs callers to authenticate |
 
-📎 **Evidence:** [Put your service on the internet](../engineers/release/put-your-service-on-the-internet.md#the-web-application-firewall),
-[Call services outside CDP](../engineers/build/call-services-outside-cdp.md),
-[Limits](../engineers/reference/limits.md#rate-limits).
+📎 **Evidence:** [Put your service on the internet](../build/release/put-your-service-on-the-internet.md#the-web-application-firewall),
+[Call services outside CDP](../build/develop/call-services-outside-cdp.md),
+[Limits](../build/reference/limits.md#rate-limits).
 
 ## Separation between services
 
@@ -98,7 +98,7 @@ flowchart TB
 | 🟦 **CDP** | Keeps environments apart: services in one environment can't talk to another environment |
 | 🟩 **Tenant** | Shares data with other services only through defined interfaces, such as APIs and messages |
 
-📎 **Evidence:** [Design rules](../architects/design-rules.md).
+📎 **Evidence:** [Design rules](../architecture/design-rules.md).
 
 ## Data protection
 
@@ -125,7 +125,7 @@ and can be cited directly.
 | 🟦 **CDP** | Disables any Portal account that hasn't signed in for **20 days**. Its owner must ask the CDP team to re-enable it |
 | 🟩 **Tenant** | Keeps its team membership current, removes leavers, and makes sure people hold the security clearance their work needs. Access to the code also needs membership of Defra's GitHub organisation, which Defra's principal developers manage |
 
-📎 **Evidence:** [Onboard your team](../delivery-leads/onboard-your-team.md).
+📎 **Evidence:** [Onboard your team](../onboarding/onboard-your-team.md).
 
 ## Access to live data
 
@@ -139,8 +139,8 @@ Nobody has standing access to production data: not developers, not database admi
 | 🟦 **CDP** | **Logs** each request and session: who asked, who approved, why, and when. These records are kept for **seven years** |
 | 🟩 **Tenant** | Builds admin features for routine work, such as correcting records or running reports, so it doesn't need direct access. After any break-glass session, it writes up what it did |
 
-📎 **Evidence:** [Inspect and fix data](../engineers/operate/inspect-data.md#get-emergency-access-to-production),
-[Shared responsibility](../shared/shared-responsibility.md).
+📎 **Evidence:** [Inspect and fix data](../build/operate/inspect-data.md#get-emergency-access-to-production),
+[Shared responsibility](../onboarding/shared-responsibility.md).
 
 ## Passwords and secrets
 
@@ -150,7 +150,7 @@ Nobody has standing access to production data: not developers, not database admi
 | 🟦 **CDP** | Uses short-lived credentials tied to each service's identity wherever it can, such as for PostgreSQL databases and calls between systems, so there's no stored password to steal |
 | 🟩 **Tenant** | Never puts secrets in its code, which is public, and rotates any secret that leaks |
 
-📎 **Evidence:** [Configure your service](../engineers/build/configure-your-service.md).
+📎 **Evidence:** [Configure your service](../build/develop/configure-your-service.md).
 
 ## Patching and maintenance
 
@@ -170,7 +170,7 @@ CDP's patching schedule:
 | Databases and Redis | As patches are released |
 | Encryption and logging add-ons that run beside each service | Weekly or monthly |
 
-📎 **Evidence:** the schedule above, and [How CDP works](../shared/how-cdp-works.md).
+📎 **Evidence:** the schedule above, and [How CDP works](../onboarding/how-cdp-works.md).
 
 ## Finding weaknesses
 
@@ -183,8 +183,8 @@ CDP's patching schedule:
 | 🟩 **Tenant** | Keeps its own libraries up to date. When a library is found to be unsafe, uses Dependency Explorer to check whether its services contain it, then updates it and redeploys. CDP doesn't do this for tenants |
 | 🟩 **Tenant** | Arranges a **penetration test before private beta and before public beta**, and usually once a year after that, either an internal IT Health Check or one by a company on Defra's approved list. It tells the CDP team first, and fixes what the test finds |
 
-📎 **Evidence:** [Scan your code](../engineers/test/scan-your-code.md),
-[Going live](../shared/going-live.md) (penetration testing section).
+📎 **Evidence:** [Scan your code](../build/test/scan-your-code.md),
+[Going live](../onboarding/going-live.md) (penetration testing section).
 
 ## Logging and monitoring
 
@@ -198,8 +198,8 @@ CDP's patching schedule:
 | 🟩 **Tenant** | **Keeps personal data out of its logs.** Logs are visible across Defra, and masking is only a last resort |
 | 🟩 **Tenant** | Watches its alerts and responds to problems, including in production |
 
-📎 **Evidence:** [Use logs](../engineers/operate/logs.md#how-long-logs-are-kept),
-[Use metrics and alerts](../engineers/operate/metrics-and-alerts.md).
+📎 **Evidence:** [Use logs](../build/operate/logs.md#how-long-logs-are-kept),
+[Use metrics and alerts](../build/operate/metrics-and-alerts.md).
 
 ## Audit records
 
@@ -210,7 +210,7 @@ Audit records are separate from ordinary logs, and are for security and fraud mo
 | 🟦 **CDP** | Stores each service's audit events in a protected store, from which the SOC copies them, read-only, into Microsoft Sentinel |
 | 🟩 **Tenant** | Decides which events to record, with the SOC, and records them. CDP can't record business events for a service |
 
-📎 **Evidence:** [Record audit events](../engineers/operate/audit-events.md).
+📎 **Evidence:** [Record audit events](../build/operate/audit-events.md).
 
 ## Backup and recovery
 
@@ -227,8 +227,8 @@ CDP's backups:
 | PostgreSQL | Restore to any point, plus daily snapshots | 90 days daily | ✅ Daily snapshots |
 | Redis | None | | ❌ |
 
-📎 **Evidence:** [Inspect and fix data](../engineers/operate/inspect-data.md#get-data-back-after-a-loss),
-[Use logs](../engineers/operate/logs.md#how-long-logs-are-kept).
+📎 **Evidence:** [Inspect and fix data](../build/operate/inspect-data.md#get-data-back-after-a-loss),
+[Use logs](../build/operate/logs.md#how-long-logs-are-kept).
 
 ## Change control
 
@@ -237,7 +237,7 @@ CDP's backups:
 | 🟦 **CDP** | Records every production release automatically as a change in ServiceNow |
 | 🟩 **Tenant** | Gets any change approval its business area requires **before** releasing. CDP doesn't stop a release, so the ServiceNow record is an audit trail, not an approval |
 
-📎 **Evidence:** [Deploy your service](../engineers/release/deploy.md).
+📎 **Evidence:** [Deploy your service](../build/release/deploy.md).
 
 ## Incidents
 
@@ -247,8 +247,8 @@ CDP's backups:
 | **A password or key leaks** | The tenant team replaces it at once, and reports it to the Defra security team |
 | **A service harms the platform** | The CDP team can pause it until it's fixed |
 
-**Evidence:** [Use logs](../engineers/operate/logs.md#if-personal-data-reaches-your-logs),
-[Troubleshoot](../engineers/operate/troubleshoot.md#a-secret-has-leaked).
+**Evidence:** [Use logs](../build/operate/logs.md#if-personal-data-reaches-your-logs),
+[Troubleshoot](../build/operate/troubleshoot.md#a-secret-has-leaked).
 
 ## Approvals and compliance
 
@@ -257,7 +257,7 @@ CDP's backups:
 | 🟦 **CDP** | Gets security and architecture approval for every platform feature, and reviews each service before private beta, in the **platform readiness review**. CDP is approved to host **Tier 1** services, Defra's most critical |
 | 🟩 **Tenant** | Gets security and architecture approval for its own service, passes its service assessment, and keeps its team's clearances current |
 
-📎 **Evidence:** [Going live](../shared/going-live.md), [Service assessments](../shared/service-assessments.md).
+📎 **Evidence:** [Going live](../onboarding/going-live.md), [Service assessments](../onboarding/service-assessments.md).
 
 ## Related
 
@@ -272,6 +272,6 @@ CDP's backups:
 
 | Your path | ⬅️ Previous | ➡️ Next |
 | --- | --- | --- |
-| 🛡️ [Security and Assurance](README.md) | [Shared responsibility](../shared/shared-responsibility.md) | **[Assurance questions](assurance-questions.md)** |
+| 🛡️ [Security and Assurance](README.md) | [Shared responsibility](../onboarding/shared-responsibility.md) | **[Assurance questions](assurance-questions.md)** |
 
 🏠 [Start here](../README.md)
