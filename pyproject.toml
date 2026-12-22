@@ -1,0 +1,15 @@
+[project]
+name = "cdp-guide"
+version = "0.1.0"
+description = "The Core Delivery Platform guide, built with MkDocs Material"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mkdocs>=1.6.1,<2",
+    "mkdocs-material>=9.8.3,<10",
+    "markdown-callouts>=0.4.0",
+]
+
+[tool.uv]
+# This project is a website, not a Python package: uv only manages its tools.
+package = false

@@ -1,0 +1,28 @@
+﻿Estimate summary
+Upfront cost,Monthly cost,Total 12 months cost,Currency
+0,1789.2600000000002,21471.12,USD
+,,* Includes upfront cost
+
+
+Detailed Estimate
+Group hierarchy,Region,Description,Service,Upfront,Monthly,First 12 months total,Currency,Status,Configuration summary
+My Estimate,Europe (London),Frontend - Dev,AWS Fargate,0,48.91,586.92,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - Dev,AWS Fargate,0,97.81,1173.72,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (4 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Frontend - Test,AWS Fargate,0,48.91,586.92,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - Test,AWS Fargate,0,97.81,1173.72,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (4 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Frontend - ExtTest,AWS Fargate,0,48.91,586.92,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - ExtTest,AWS Fargate,0,97.81,1173.72,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (4 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Frontend - Prod,AWS Fargate,0,73.36,880.32,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (3 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - Prod,AWS Fargate,0,97.81,1173.72,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (4 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Frontend - PerfTest,AWS Fargate,0,36.68,440.16,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (12 hours), Number of tasks or pods (3 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - PerfTest,AWS Fargate,0,48.91,586.92,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (12 hours), Number of tasks or pods (2 per day), Amount of memory allocated (4 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Aurora- Dev,Amazon Aurora PostgreSQL-Compatible DB,0,179.92000000000002,2159.04,USD,,"Aurora PostgreSQL Cluster Configuration Options (Aurora Standard), Aurora PostgreSQL Serverless Version (Serverless), Database Engine (Aurora PostgreSQL), Number of Aurora Capacity Units (ACUs) (2), Pricing strategy (OnDemand), Storage amount (100 GB), Additional backup storage (100 GB)"
+My Estimate,Europe (London),Aurora - Test,Amazon Aurora PostgreSQL-Compatible DB,0,179.92000000000002,2159.04,USD,,"Aurora PostgreSQL Cluster Configuration Options (Aurora Standard), Aurora PostgreSQL Serverless Version (Serverless), Database Engine (Aurora PostgreSQL), Number of Aurora Capacity Units (ACUs) (2), Pricing strategy (OnDemand), Storage amount (100 GB), Additional backup storage (100 GB)"
+My Estimate,Europe (London),Aurora - ExtTest,Amazon Aurora PostgreSQL-Compatible DB,0,179.92000000000002,2159.04,USD,,"Aurora PostgreSQL Cluster Configuration Options (Aurora Standard), Aurora PostgreSQL Serverless Version (Serverless), Database Engine (Aurora PostgreSQL), Number of Aurora Capacity Units (ACUs) (2), Pricing strategy (OnDemand), Storage amount (100 GB), Additional backup storage (100 GB)"
+My Estimate,Europe (London),Aurora - PerfTest,Amazon Aurora PostgreSQL-Compatible DB,0,270.46,3245.52,USD,,"Aurora PostgreSQL Cluster Configuration Options (Aurora Standard), Aurora PostgreSQL Serverless Version (Serverless), Database Engine (Aurora PostgreSQL), Number of Aurora Capacity Units (ACUs) (4), Pricing strategy (OnDemand), Storage amount (100 GB), Additional backup storage (100 GB)"
+My Estimate,Europe (London),Aurora - Prod,Amazon Aurora PostgreSQL-Compatible DB,0,282.12,3385.44,USD,,"Aurora PostgreSQL Cluster Configuration Options (Aurora Standard), Aurora PostgreSQL Serverless Version (Serverless), Database Engine (Aurora PostgreSQL), Number of Aurora Capacity Units (ACUs) (4), Pricing strategy (OnDemand), Storage amount (100 GB), Additional backup storage (100 GB)"
+
+
+
+Acknowledgement
+"* AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services."

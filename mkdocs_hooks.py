@@ -1,0 +1,237 @@
+"""MkDocs hook: show each role's reading path, in order, under that role's tab.
+
+The source docs share pages between paths (for example shared/what-is-cdp.md is step 1 for every role). A MkDocs
+sidebar can only hold a page in one place, so at build time this hook:
+
+1. Gives each role its own copy of every page on its path that lives outside the role's folder, such as
+   architects/what-is-cdp.md. Copies exist only in the built site; docs/ is never changed.
+2. Points links on a role's pages at that role's copies, so a reader stays inside their own tab.
+   Links to a shared page from anywhere else go to its canonical copy: the copy in the first role whose path has it.
+   Search finds that copy too, so every result opens with its left-hand menu.
+3. Keeps only the reader's own row in the "Continue your path" footer.
+4. Keeps diagram source out of search.
+
+Paths come from PATHS in docs/tools/build-nav.py, so there's one list to maintain.
+"""
+
+import importlib.util
+import os
+import posixpath
+import re
+
+from mkdocs.structure.files import File
+
+_nav = None
+ROLES = {}      # role folder -> (icon, name, path pages)
+COPIES = {}     # (role folder, original page) -> copy page
+CANONICAL = {}  # shared page -> the one copy that search finds and other links use
+
+
+def _load_paths():
+    """Read PATHS from build-nav.py. Called on every build, so `mkdocs serve` picks up path changes without a restart."""
+    global _nav
+    spec = importlib.util.spec_from_file_location(
+        'build_nav', os.path.join(os.path.dirname(__file__), 'docs', 'tools', 'build-nav.py'))
+    _nav = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(_nav)
+    ROLES.clear()
+    COPIES.clear()
+    CANONICAL.clear()
+    for icon, name, start, pages in _nav.PATHS:
+        folder = start.split('/')[0]
+        ROLES[folder] = (icon, name, pages)
+        for page in pages:
+            if not page.startswith(folder + '/'):
+                COPIES[(folder, page)] = f'{folder}/{posixpath.basename(page)}'
+                # Shared pages aren't in the menu, so an original opens with no left-hand column. Search and links
+                # from outside a role go to the copy in the first role whose path has the page instead.
+                if page.startswith('shared/'):
+                    CANONICAL.setdefault(page, COPIES[(folder, page)])
+
+
+LINK = re.compile(r'\]\((?!https?:|mailto:|#)([^)\s#]+\.md)(#[^)]*)?\)')
+
+
+def _rewrite(markdown, original, role, new_location):
+    """Re-point links in a page from `original`, shown in `role`'s tab at `new_location`."""
+    def fix(match):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(original), match.group(1)))
+        target = COPIES.get((role, target)) or CANONICAL.get(target, target)
+        rel = posixpath.relpath(target, posixpath.dirname(new_location))
+        return f']({rel}{match.group(2) or ""})'
+
+    markdown = LINK.sub(fix, markdown)
+
+    # In the footer, keep only this role's row.
+    marker = _nav.MARKER
+    if role and marker in markdown and '🧭 **Continue your path.**' in markdown:
+        body, foot = markdown.split(marker, 1)
+        icon, name, _ = ROLES[role]
+        lines = [line for line in foot.splitlines()
+                 if not (line.startswith('| ') and not line.startswith('| Your path') and not line.startswith('| ---')
+                         and not line.startswith(f'| {icon} '))]
+        foot = '\n'.join(lines).replace('Pick the row for your role:', 'Your next page:')
+        markdown = body + marker + foot + '\n'
+    return markdown
+
+
+def _role_of(src_uri):
+    folder = src_uri.split('/')[0]
+    return folder if folder in ROLES else None
+
+
+# Site styling lives in site-theme/govuk.css, the expandable-diagram script in site-theme/expand-diagrams.js, and the
+# script that stops the left-hand menu jumping between pages in site-theme/keep-menu-still.js, so
+# that docs/ holds only the docs. They're read on every build, so
+# style changes show up in `mkdocs serve` without a restart.
+THEME_CSS = os.path.join(os.path.dirname(__file__), 'site-theme', 'govuk.css')
+THEME_JS = os.path.join(os.path.dirname(__file__), 'site-theme', 'expand-diagrams.js')
+MENU_JS = os.path.join(os.path.dirname(__file__), 'site-theme', 'keep-menu-still.js')
+
+
+def on_pre_build(config):
+    """Regenerate the assurance questions spreadsheet from its page, so the download always matches."""
+    spec = importlib.util.spec_from_file_location(
+        'build_csv', os.path.join(os.path.dirname(__file__), 'docs', 'tools', 'build-csv.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.build()
+
+
+def on_files(files, config):
+    _load_paths()
+    with open(THEME_CSS, encoding='utf-8') as f:
+        files.append(File.generated(config, 'assets/extra.css', content=f.read()))
+    with open(THEME_JS, encoding='utf-8') as f:
+        files.append(File.generated(config, 'assets/expand-diagrams.js', content=f.read()))
+    with open(MENU_JS, encoding='utf-8') as f:
+        files.append(File.generated(config, 'assets/keep-menu-still.js', content=f.read()))
+    docs = config['docs_dir']
+    for (role, original), copy in COPIES.items():
+        with open(os.path.join(docs, original), encoding='utf-8') as f:
+            text = f.read()
+        # Only one copy of each page is in search: the canonical copy of a shared page. Other pages that roles
+        # copy, such as architects/design-rules.md, are in the menu already, so search finds the original.
+        content = _rewrite(text, original, role, copy)
+        if CANONICAL.get(original) != copy:
+            content = '---\nsearch:\n  exclude: true\n---\n\n' + content
+        files.append(File.generated(config, copy, content=content))
+    return files
+
+
+LEADING_COMMENTS = re.compile(r'\A(?:\s*<!--.*?-->)+\s*', re.S)
+
+
+def on_page_markdown(markdown, page, config, files):
+    # MkDocs takes a page's title from its "# heading" only when the heading comes first, so drop the leading
+    # comments (such as cspell:ignore) that would otherwise turn "🔑 Manage API credentials" into "Manage api
+    # credentials".
+    markdown = LEADING_COMMENTS.sub('', markdown)
+    src = page.file.src_uri
+    if page.is_homepage:
+        # The home page's left-hand menu would hold one item, "Start here": the page itself, which the tab above
+        # already names. Hide it there. The mobile menu still lists it, as the way back home.
+        page.meta['hide'] = ['navigation']
+    if src in COPIES.values():
+        return markdown
+    if src in CANONICAL:
+        page.meta['search'] = {'exclude': True}  # search finds its canonical copy, which has the menu
+    return _rewrite(markdown, src, _role_of(src), src)
+
+
+# Emoji. Astral-plane pictographs are always emoji. Symbols in the Basic Multilingual Plane are emoji only with the
+# emoji variation selector (U+FE0F), or when Unicode shows them as emoji by default (DEFAULT_EMOJI), so box-drawing
+# characters, plain arrows such as →, and the ✓ and ✗ in MARKS stay text. Number keycaps such as 1️⃣ are a digit
+# followed by U+20E3.
+# DEFAULT_EMOJI is every single-character, fully-qualified emoji below U+10000 in Unicode's emoji-test.txt. Unicode
+# adds new emoji only above U+10000, so the list is complete.
+DEFAULT_EMOJI = ('\u231A-\u231B\u23E9-\u23EC\u23F0\u23F3\u25FD-\u25FE\u2614-\u2615\u2648-\u2653\u267F\u2693\u26A1'
+                 '\u26AA-\u26AB\u26BD-\u26BE\u26C4-\u26C5\u26CE\u26D4\u26EA\u26F2-\u26F3\u26F5\u26FA\u26FD\u2705'
+                 '\u270A-\u270B\u2728\u274C\u274E\u2753-\u2755\u2757\u2795-\u2797\u27B0\u27BF\u2B1B-\u2B1C\u2B50\u2B55')
+EMOJI = re.compile(
+    '(?:[\U0001F000-\U0001FAFF]|[\u2190-\u2BFF]\uFE0F|[' + DEFAULT_EMOJI + ']'
+    '|[0-9#*]\uFE0F?\u20E3)'
+    '[\U0001F3FB-\U0001F3FF\uFE0F]*(?:\u200D[\U0001F000-\U0001FAFF\u2600-\u27BF]\uFE0F?)*')
+LEADING_EMOJI = re.compile(r'\A\s*(?:' + EMOJI.pattern + r')\s*')
+
+# Emoji that carry meaning by their colour, drawn instead as shapes in the site's own colours. Circles match the
+# callout colours in site-theme/govuk.css; squares match the diagram key in README.md.
+SWATCHES = {
+    '🟢': ('circle', 'green'), '🔵': ('circle', 'blue'), '🟣': ('circle', 'purple'),
+    '🟡': ('circle', 'yellow'), '🟠': ('circle', 'orange'), '🔴': ('circle', 'red'),
+    '🟩': ('square', 'teal'), '🟦': ('square', 'blue'), '🟪': ('square', 'purple'),
+    '⬜': ('square', 'grey'), '🟨': ('square', 'amber'), '◽': ('square', 'white'),
+}
+MARKS = {'✅': ('yes', '✓', 'Yes'), '❌': ('no', '✗', 'No')}
+
+# Text inside these elements is code or diagram source, so its emoji are left alone.
+RAW_ELEMENTS = re.compile(r'<(/?)(pre|code|script|style|svg)\b', re.I)
+
+
+def _style_emoji(match, decorative):
+    emoji = match.group(0)
+    if emoji in SWATCHES:
+        shape, colour = SWATCHES[emoji]
+        return (f'<span class="cdp-swatch cdp-swatch--{shape} cdp-swatch--{colour}" role="img" '
+                f'aria-label="{colour} {shape}"></span>')
+    if emoji in MARKS:
+        kind, glyph, label = MARKS[emoji]
+        return f'<span class="cdp-mark cdp-mark--{kind}" role="img" aria-label="{label}">{glyph}</span>'
+    hidden = ' aria-hidden="true"' if decorative else ''
+    return f'<span class="cdp-emoji"{hidden}>{emoji}</span>'
+
+
+def _theme_emoji(html):
+    """Wrap emoji in page text so site-theme/govuk.css can draw them in the site's colours. Leaves tags, attributes,
+    code and diagram source untouched. The emoji that starts the page title is decoration, so screen readers skip it."""
+    out, depth, in_h1, title_done = [], 0, False, False
+    for part in re.split(r'(<[^>]+>)', html):
+        if part.startswith('<'):
+            raw = RAW_ELEMENTS.match(part)
+            if raw:
+                depth += -1 if raw.group(1) else 1
+            elif re.match(r'<h1\b', part, re.I):
+                in_h1 = True
+            elif re.match(r'</h1\b', part, re.I):
+                in_h1, title_done = False, True
+            out.append(part)
+        elif depth > 0 or not part:
+            out.append(part)
+        else:
+            decorative = in_h1 and not title_done
+            out.append(EMOJI.sub(lambda m: _style_emoji(m, decorative), part))
+    return ''.join(out)
+
+
+def on_page_content(html, page, config, files):
+    # A title taken from the page's "# heading" drops its emoji in the menu and the browser tab: a menu of words is
+    # quicker to scan, and screen readers don't read out an emoji name before every item. The heading on the page keeps
+    # it. Labels written in mkdocs.yml (the tabs, such as "🚀 Start here", and groups such as "🔨 Build") keep theirs.
+    if page.title and page.title == page._title_from_render:
+        page.title = LEADING_EMOJI.sub('', page.title)
+
+    # Keep diagram source out of search. Until the browser draws it, a diagram is its Mermaid source in a
+    # <pre class="mermaid"> block, so search would match "classDef" and the like. Material's search skips any element
+    # marked data-search-exclude, and builds its index after this hook runs.
+    html = html.replace('<pre class="mermaid">', '<pre class="mermaid" data-search-exclude>')
+    return _theme_emoji(html)
+
+
+ARTICLE = re.compile(r'(<article\b.*?</article>)', re.S)
+
+
+def on_post_page(output, page, config):
+    # Grey the emoji in the tabs and menus too. Material writes those from mkdocs.yml after on_page_content, so they're
+    # wrapped here, in the finished page. The article was done in on_page_content, and <head> holds no visible text.
+    head_end = output.find('</head>') + len('</head>')
+    parts = ARTICLE.split(output[head_end:])
+    body = ''.join(part if part.startswith('<article') else _theme_emoji(part) for part in parts)
+    return output[:head_end] + body
+
+
+def on_post_template(output, template_name, config):
+    # The "page not found" page is built from a template, not a page, so on_post_page doesn't see it.
+    if template_name == '404.html':
+        head_end = output.find('</head>') + len('</head>')
+        return output[:head_end] + _theme_emoji(output[head_end:])
+    return output

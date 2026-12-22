@@ -1,0 +1,181 @@
+# The Core Delivery Platform guide. To run it on your machine and test a change, see README.md.
+site_name: Core Delivery Platform guide
+docs_dir: docs
+site_dir: .site
+use_directory_urls: true
+
+exclude_docs: |
+  tools/
+
+not_in_nav: |
+  MAINTAINING.md
+  shared/
+
+hooks:
+  - mkdocs_hooks.py
+
+extra_css:
+  - assets/extra.css
+
+extra_javascript:
+  - assets/expand-diagrams.js
+  - assets/keep-menu-still.js   # must load straight after Material's own script
+
+# Rebuild when the styling, the build steps, or the hook's inputs change.
+watch:
+  - site-theme
+  - mkdocs_hooks.py
+  - docs/tools/build-nav.py
+
+# Make `mkdocs build --strict` fail on a page missing from the menu, and on a link to a section that doesn't exist.
+validation:
+  omitted_files: warn
+  anchors: warn
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky   # keep the tabs on screen when scrolling
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  font: false
+  # GOV.UK colours are set in site-theme/govuk.css. GOV.UK has no dark palette, so there's no dark mode.
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+
+markdown_extensions:
+  - admonition
+  - github-callouts
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+# Each role tab follows that role's reading path (PATHS in docs/tools/build-nav.py).
+# Pages from other folders, such as architects/what-is-cdp.md, are copies the hook makes at build time.
+nav:
+  - 🚀 Start here: README.md
+  - 🏛️ Architects:
+      - architects/README.md
+      - architects/what-is-cdp.md
+      - architects/how-cdp-works.md
+      - architects/principles.md
+      - architects/building-blocks.md
+      - architects/design-rules.md
+      - architects/when-the-answer-is-no.md
+      - architects/reference-architectures.md
+      - architects/architecture-checklist.md
+      - architects/service-assessments.md
+      - architects/going-live.md
+      - 🧩 Patterns:
+          - Core service shapes:
+              - architects/patterns/frontend-only.md
+              - architects/patterns/frontend-backend-mongo.md
+              - architects/patterns/separate-ingestion-service.md
+              - architects/patterns/frontend-session-state.md
+          - Users and authentication:
+              - architects/patterns/public-users-defra-id.md
+              - architects/patterns/internal-users-entra-id.md
+              - architects/patterns/public-and-internal-frontends.md
+              - architects/patterns/service-to-service-authentication.md
+              - architects/patterns/machine-clients-cognito.md
+          - Asynchronous work and data:
+              - architects/patterns/publish-subscribe.md
+              - architects/patterns/long-running-work.md
+              - architects/patterns/scheduled-tasks.md
+              - architects/patterns/file-upload.md
+              - architects/patterns/relational-database.md
+          - Integration and the edge:
+              - architects/patterns/outbound-calls-via-proxy.md
+              - architects/patterns/public-vanity-url.md
+              - architects/patterns/api-gateway.md
+              - architects/patterns/dynamics-dataverse.md
+              - architects/patterns/bedrock-ai.md
+  - 👥 Delivery Leads:
+      - delivery-leads/README.md
+      - delivery-leads/what-is-cdp.md
+      - delivery-leads/principles.md
+      - delivery-leads/when-the-answer-is-no.md
+      - delivery-leads/onboard-your-team.md
+      - delivery-leads/shared-responsibility.md
+      - delivery-leads/costs.md
+      - delivery-leads/service-assessments.md
+      - delivery-leads/going-live.md
+  - 💻 Engineers:
+      - engineers/README.md
+      - engineers/what-is-cdp.md
+      - engineers/how-cdp-works.md
+      - engineers/design-rules.md
+      - engineers/platform-requirements.md
+      - engineers/first-service.md
+      - 🔨 Build:
+          - engineers/build/configure-your-service.md
+          - engineers/build/store-data.md
+          - engineers/build/use-mongodb.md
+          - engineers/build/use-postgresql.md
+          - engineers/build/use-redis.md
+          - engineers/build/use-s3-buckets.md
+          - engineers/build/call-other-cdp-services.md
+          - engineers/build/publish-an-api.md
+          - engineers/build/manage-api-credentials.md
+          - engineers/build/call-services-outside-cdp.md
+          - engineers/build/send-and-receive-messages.md
+          - engineers/build/sign-in-users.md
+          - engineers/build/accept-file-uploads.md
+          - engineers/build/run-scheduled-jobs.md
+          - engineers/build/use-ai-models.md
+          - engineers/build/build-a-prototype.md
+      - 🧪 Test:
+          - engineers/test/test-locally.md
+          - engineers/test/journey-tests.md
+          - engineers/test/performance-tests.md
+          - engineers/test/scan-your-code.md
+      - 🚢 Release:
+          - engineers/release/deploy.md
+          - engineers/release/put-your-service-on-the-internet.md
+      - 🩺 Operate:
+          - engineers/operate/troubleshoot.md
+          - engineers/operate/logs.md
+          - engineers/operate/metrics-and-alerts.md
+          - engineers/operate/be-on-call.md
+          - engineers/operate/use-cdp-terminal.md
+          - engineers/operate/inspect-data.md
+          - engineers/operate/audit-events.md
+      - 📋 Reference:
+          - engineers/reference/environment-variables.md
+          - engineers/reference/limits.md
+          - engineers/reference/database-red-lines.md
+          - engineers/reference/log-fields.md
+          - engineers/reference/templates.md
+          - engineers/reference/common-questions.md
+  - 🛡️ Security & Assurance:
+      - security/README.md
+      - security/what-is-cdp.md
+      - security/shared-responsibility.md
+      - security/security-posture.md
+      - security/assurance-questions.md
+      - security/service-assessments.md
+      - security/going-live.md
+      - 📖 Reference:
+          - security/data-protection-statement.md
+          - security/jargon-buster.md

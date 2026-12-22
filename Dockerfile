@@ -1,51 +1,23 @@
-ARG PARENT_VERSION=3.2.8-node24.22.3
-ARG PORT=3000
-ARG PORT_DEBUG=9229
+# Builds the guide and serves it on port 3000. /health returns 200.
+# Python's http.server is enough for an internal site; it isn't meant for heavy production traffic.
+FROM python:3.13-slim
 
-FROM defradigital/node-development:${PARENT_VERSION} AS development
-ARG PARENT_VERSION
-LABEL uk.gov.defra.ffc.parent-image=defradigital/node-development:${PARENT_VERSION}
+# uv installs the exact tool versions in uv.lock. Keep this in step with the uv you use locally.
+COPY --from=ghcr.io/astral-sh/uv:0.11.19 /uv /bin/uv
 
-ENV TZ="Europe/London"
+# bash and curl, for health checks and debugging inside the container.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends bash curl \
+ && rm -rf /var/lib/apt/lists/*
 
-ARG PORT
-ARG PORT_DEBUG
-ENV PORT=${PORT}
-EXPOSE ${PORT} ${PORT_DEBUG}
+WORKDIR /src
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen
+COPY . .
+RUN uv run mkdocs build --strict \
+ && mv .site /site \
+ && echo ok > /site/health
 
-COPY --chown=node:node --chmod=755 package*.json ./
-RUN npm install
-COPY --chown=node:node --chmod=755 . .
-RUN npm run build:frontend
-
-CMD [ "npm", "run", "docker:dev" ]
-
-FROM development AS production_build
-
-ENV NODE_ENV=production
-
-RUN npm run build:frontend
-
-FROM defradigital/node:${PARENT_VERSION} AS production
-ARG PARENT_VERSION
-LABEL uk.gov.defra.ffc.parent-image=defradigital/node:${PARENT_VERSION}
-
-ENV TZ="Europe/London"
-
-# Add curl to template.
-# CDP PLATFORM HEALTHCHECK REQUIREMENT
-USER root
-RUN apk add --no-cache curl
-USER node
-
-COPY --from=production_build /home/node/package*.json ./
-COPY --from=production_build /home/node/src ./src/
-COPY --from=production_build /home/node/.public/ ./.public/
-
-RUN npm ci --omit=dev
-
-ARG PORT
-ENV PORT=${PORT}
-EXPOSE ${PORT}
-
-CMD [ "node", "src" ]
+USER nobody
+EXPOSE 3000
+ENTRYPOINT ["python", "-m", "http.server", "3000", "--directory", "/site"]

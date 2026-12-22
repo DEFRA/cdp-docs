@@ -1,0 +1,73 @@
+﻿ID,Area,Question,Answer,Who answers
+H1,Hosting and data location,Where is the service hosted?,"On Defra's Core Delivery Platform (CDP), which runs on Amazon Web Services (AWS) in the London region (eu-west-2), across three availability zones, each made up of one or more separate data centres",CDP
+H2,Hosting and data location,Is data stored outside the UK?,No. Personal data is stored in UK AWS regions only,CDP
+H3,Hosting and data location,Who is the hosting provider?,"AWS, under Defra's own AWS accounts. CDP is built and run by Defra's CDP platform team",CDP
+H4,Hosting and data location,Is the hosting shared with other services?,"Yes. CDP is a shared platform, but each service has its own database, identity, and secret store, and no service can reach another's data",CDP
+H5,Hosting and data location,Are environments separated?,"Yes. Each environment (dev, test, perf-test, ext-test, prod) is a separate AWS account and network",CDP
+H6,Hosting and data location,How is the infrastructure built and changed?,"Entirely as code, reviewed in GitHub and applied automatically. Nothing is changed by hand, and changes are tested in lower environments first",CDP
+D1,Data protection,Who is the data controller?,The service's owning team and business area. CDP processes data on the controller's behalf,Tenant
+D2,Data protection,"What personal data does the service collect, and why?",Only the tenant team can say. It should be in the data protection impact assessment,Tenant
+D3,Data protection,Has a data protection impact assessment been done?,Only the tenant team can say,Tenant
+D4,Data protection,Is personal data used in test environments?,"No. Personal data is allowed in production only. Other environments use test or anonymised data, unless the data controller agrees otherwise",Both
+D5,Data protection,What data classification can the platform handle?,OFFICIAL and OFFICIAL-SENSITIVE,CDP
+D6,Data protection,How long is the service's data kept?,The tenant team sets and enforces its retention periods. CDP's log and backup retention is in L3 and B2,Both
+D7,Data protection,How are data subject requests handled?,The tenant team handles them as controller. CDP helps find the data when needed,Both
+D8,Data protection,What happens to data when the service ends?,"CDP securely deletes personal data or returns it to the controller in a machine-readable format, with a certificate of deletion",CDP
+D9,Data protection,Which laws and policies does the platform align to?,"UK GDPR, the Data Protection Act 2018, and the Cabinet Office Security Policy Framework",CDP
+E1,Encryption,Is data encrypted at rest?,"Yes, all data",CDP
+E2,Encryption,Is data encrypted in transit?,"Yes, all traffic. Certificates are renewed automatically",CDP
+E3,Encryption,How are passwords and keys stored?,"In AWS Secrets Manager, one store per service, given to the service only as it starts. They're never stored in code",Both
+A1,Access control,How do staff sign in to the platform?,"With their Defra Microsoft account. The VPN, for people not on a Defra device, needs multi-factor authentication",CDP
+A2,Access control,Who can deploy or change the service?,"Only members of the tenant team, as recorded in the CDP Portal",CDP
+A3,Access control,"Who manages the team's membership, and removes leavers?","The tenant team, with the CDP team adding people to CDP",Both
+A4,Access control,Do developers have access to the cloud console?,No. Only CDP platform engineers have AWS console access,CDP
+A5,Access control,Do staff need security clearance?,Security Check (SC) clearance is needed for any access to production data. Teams must hold the clearance Defra requires for their work,Both
+A6,Access control,How do users sign in to the service?,"Usually Defra ID for the public, or Microsoft Entra ID for staff. The tenant team chooses and configures it",Tenant
+A7,Access control,How do other systems authenticate to the service's API?,"With client credentials issued per calling system, or without authentication if the team chooses. The team decides",Tenant
+A8,Access control,Are the people who run the platform security cleared?,Yes. Every CDP platform engineer holds Security Check (SC) clearance,CDP
+A9,Access control,Are unused accounts disabled?,"Yes. A CDP Portal account that hasn't signed in for 20 days is disabled automatically, and can only be re-enabled by the CDP team on request",CDP
+P1,Privileged access,Does anyone have standing access to production data?,"No one, in any role, including database administrators",CDP
+P2,Privileged access,How is emergency access to production granted?,"Through break-glass access, for live incidents only. It needs SC clearance, approval of the reason by the service owner, review by the CDP team, and Defra's approval",CDP
+P3,Privileged access,How long does emergency access last?,"Two hours at most, then it's removed automatically. Longer needs a new approval",CDP
+P4,Privileged access,Is privileged access logged?,"Yes. Who asked, who approved, why, when, and what was done. Records are kept for seven years",CDP
+P5,Privileged access,How is routine data correction done?,"Through admin features the tenant team builds into its service, with their own sign-in and audit",Tenant
+N1,Network security,Is there DDoS protection?,Yes. AWS Shield Standard on every account,CDP
+N2,Network security,Is there a web application firewall?,"Yes, on every load balancer, using AWS managed rules for common attacks and known bad inputs",CDP
+N3,Network security,Is automated bot traffic blocked?,"Yes, on public websites. The CDP team can allow named legitimate clients",CDP
+N4,Network security,Are there rate limits?,"Yes, on every service and every API gateway",CDP
+N5,Network security,Can databases be reached from the internet?,No. Data is held only in a protected zone with no direct internet route,CDP
+N6,Network security,Is outbound traffic controlled?,"Yes. All outbound traffic goes through a proxy, and is blocked unless the destination is on the service's allow list. Every outbound call is logged",CDP
+N7,Network security,Which outside systems does the service send data to?,Only the tenant team can say. They're the entries on its allow list,Tenant
+V1,Vulnerability and patch management,How is the platform patched?,"On a published schedule, mostly automatically: proxies weekly, server images every 60 days, databases as patches are released, certificates before expiry",CDP
+V2,Vulnerability and patch management,How are the service's own libraries kept up to date?,"The tenant team is responsible for keeping them up to date, and redeploying. CDP doesn't update them. Ask the team how often they check, and whether they use Dependency Explorer or automated update tools",Tenant
+V3,Vulnerability and patch management,Does the service pick up platform updates?,"Add-ons that run beside each service update when the team redeploys, so teams should redeploy regularly",Tenant
+V4,Vulnerability and patch management,Is code scanned for vulnerabilities?,SonarCloud analysis is available for teams to switch on. Ask the tenant team whether they use it,Both
+V5,Vulnerability and patch management,Is the platform checked against security standards?,AWS Config compliance packs scan every CDP account against CIS Level 1 and NIST 800-53,CDP
+V6,Vulnerability and patch management,Has the service been penetration tested?,"It must be, before private beta and before public beta, and usually yearly after that. Ask the team for the latest report and fixes",Tenant
+V7,Vulnerability and patch management,Is the platform itself tested?,"Yes, through IT Health Checks. Reports are kept for 12 months",CDP
+V8,Vulnerability and patch management,Is the source code public?,"Yes, by default, as the Service Standard expects. Secrets are never stored in code",Both
+V9,Vulnerability and patch management,"Is there a software bill of materials (SBOM), and can you find which services use a vulnerable component?","Yes. CDP records an SBOM for every build of every service. Dependency Explorer searches them by library and version, and can filter to what's running in production",CDP
+V10,Vulnerability and patch management,"How would a supply-chain attack, such as a compromised library, be handled?","By the tenant team. It's responsible for finding whether its services contain the library, using Dependency Explorer, then updating or removing it and redeploying. CDP provides the tool, but doesn't find, update, or redeploy affected services. Ask the team how quickly they'd act",Tenant
+L1,"Logging, monitoring, and audit",Are logs collected?,"Yes, from every service, automatically",CDP
+L2,"Logging, monitoring, and audit",Who can see the logs?,"Operational logs are visible across Defra for troubleshooting, so they must not contain personal data",Both
+L3,"Logging, monitoring, and audit",How long are logs kept?,"Searchable for 6 weeks, then archived indefinitely. Firewall logs are archived indefinitely, and viewing them needs security approval",CDP
+L4,"Logging, monitoring, and audit",How is personal data kept out of logs?,The tenant team must not log it. CDP masks known sensitive fields as a safety net,Both
+L5,"Logging, monitoring, and audit",Are security events sent to a security operations centre?,"Yes. Platform and network logs, and each service's audit events, go to Defra's SOC, which uses Microsoft Sentinel",CDP
+L6,"Logging, monitoring, and audit",Which business events are audited?,"The tenant team decides, with the SOC, and records them",Tenant
+L7,"Logging, monitoring, and audit","Is the service monitored, and who responds to alerts?","CDP provides dashboards and default alerts. The tenant team watches them and responds, including out of hours if agreed",Both
+B1,"Backup, recovery, and continuity",Is data backed up?,"Yes. MongoDB and PostgreSQL databases are backed up automatically. Redis, used for short-lived data, isn't",CDP
+B2,"Backup, recovery, and continuity",How long are backups kept?,"MongoDB: hourly for 30 days, daily for 90 days. PostgreSQL: daily for 90 days, with restore to a point in time",CDP
+B3,"Backup, recovery, and continuity",Are backups held off-site?,Yes. Daily backups are copied to a separate Defra account run by the Cloud Centre of Excellence (CCoE),CDP
+B4,"Backup, recovery, and continuity",Who restores data?,"The CDP team, on request",CDP
+B5,"Backup, recovery, and continuity",Is the platform resilient to a data centre failure?,"Yes. It runs across three AWS availability zones in London, each one or more physically separate data centres with its own power and network",CDP
+B6,"Backup, recovery, and continuity",What are the service's recovery targets?,"The tenant team sets them, and decides how many copies of the service to run",Tenant
+B7,"Backup, recovery, and continuity",Is out-of-hours support available?,"For Tier 1 and Tier 2 services, by agreement and at a cost. The team must provide its own on-call engineers",Both
+C1,Change and incident management,How are changes to the service approved?,The tenant team follows its business area's change process. CDP doesn't block releases,Tenant
+C2,Change and incident management,Are production releases recorded?,"Yes. Every production release creates a ServiceNow change record automatically, for audit",CDP
+C3,Change and incident management,What happens if personal data appears in logs?,"The team stops the logging, the CDP team purges the logs, and the team reports it to the Defra security team",Both
+C4,Change and incident management,What happens if a password or key leaks?,The team replaces it at once and reports it to the Defra security team,Tenant
+C5,Change and incident management,Who do we report a security incident to?,"security.team@defra.gov.uk, and the CDP team",Both
+G1,Approvals,Is the platform approved for critical services?,"Yes. CDP is approved to host Tier 1 services, Defra's most critical",CDP
+G2,Approvals,Who approves the platform's security?,The CDP team gets security and architecture approval for every platform feature,CDP
+G3,Approvals,Who approves the service's security?,The tenant team gets security and architecture approval for its service,Tenant
+G4,Approvals,Is the service reviewed before it goes live?,Yes. The CDP team runs a platform readiness review before private beta. The service also goes through its service assessment,Both

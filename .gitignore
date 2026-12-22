@@ -1,12 +1,17 @@
+# Python environments. uv creates .venv from pyproject.toml and uv.lock, which are committed.
+.venv/
+.venv-mkdocs/
+__pycache__/
+*.pyc
+
+# The built site: `mkdocs build` and `mkdocs serve` recreate it.
+.site/
+
+# Local server process IDs
+*.pid
+
+# Editors and operating systems
 .DS_Store
-.npm/
-.vscode
-.idea
-.public
-node_modules
-npm-debug.log
-coverage
-.cache
-.envrc
-tsconfig.tsbuildinfo
-.env
+.idea/
+.vscode/
+*.swp

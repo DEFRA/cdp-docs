@@ -1,0 +1,25 @@
+﻿Estimate summary
+Upfront cost,Monthly cost,Total 12 months cost,Currency
+0,222.98999999999998,2675.88,USD
+,,* Includes upfront cost
+
+
+Detailed Estimate
+Group hierarchy,Region,Description,Service,Upfront,Monthly,First 12 months total,Currency,Status,Configuration summary
+My Estimate,Europe (London),Frontend - Dev,AWS Fargate,0,24.46,293.52,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (1 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - Dev,AWS Fargate,0,41.45,497.40,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (1 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),S3 Bucket Dev,S3 Standard,0,0.27,3.24,USD,,"S3 Standard storage (10 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (500), GET, SELECT, and all other requests from S3 Standard (500), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+My Estimate,Europe (London),S3 Bucket Dev,Data Transfer,0,0,0.00,USD,,
+My Estimate,Europe (London),Frontend - Test,AWS Fargate,0,24.46,293.52,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (1 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - Test,AWS Fargate,0,41.45,497.40,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (1 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),S3 Bucket Test,S3 Standard,0,0.27,3.24,USD,,"S3 Standard storage (10 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (500), GET, SELECT, and all other requests from S3 Standard (500), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+My Estimate,Europe (London),S3 Bucket Test,Data Transfer,0,0,0.00,USD,,
+My Estimate,Europe (London),Frontend - Prod,AWS Fargate,0,48.91,586.92,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (2 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),Backend - Prod,AWS Fargate,0,41.45,497.40,USD,,"Operating system (Linux), CPU Architecture (x86), Average duration (1 days), Number of tasks or pods (1 per day), Amount of memory allocated (2 GB), Amount of ephemeral storage allocated for Amazon ECS (20 GB)"
+My Estimate,Europe (London),S3 Bucket Prod,S3 Standard,0,0.27,3.24,USD,,"S3 Standard storage (10 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (500), GET, SELECT, and all other requests from S3 Standard (500), Data returned by S3 Select (10 GB per month), Data scanned by S3 Select (10 GB per month)"
+My Estimate,Europe (London),S3 Bucket Prod,Data Transfer,0,0,0.00,USD,,
+
+
+
+Acknowledgement
+"* AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services."

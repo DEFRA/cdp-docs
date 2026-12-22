@@ -1,0 +1,225 @@
+/* GOV.UK colours, from the refreshed (2025) brand palette in GOV.UK Frontend v6:
+   packages/govuk-frontend/src/govuk/settings/_colours-palette--internal.scss and _colours-functional.scss */
+:root {
+  --govuk-blue: #1d70b8;
+  --govuk-blue-tint-50: #8eb8dc;
+  --govuk-blue-tint-95: #f4f8fb;
+  --govuk-link: #1a65a6;          /* blue shade-10 */
+  --govuk-link-hover: #0f385c;    /* blue shade-50 */
+  --govuk-text: #0b0c0c;          /* black */
+  --govuk-secondary-text: #484949;/* black tint-25 */
+  --govuk-border: #cecece;        /* black tint-80 */
+  --govuk-focus: #ffdd00;         /* yellow */
+  --govuk-green: #0f7a52;
+  --govuk-purple: #54319f;
+  --govuk-orange: #f47738;
+  --govuk-red: #ca3535;
+}
+
+/* Map GOV.UK colours onto Material's variables. */
+[data-md-color-scheme="default"] {
+  --md-text-font: Arial, sans-serif;  /* GDS Transport is licensed for GOV.UK domains only */
+  --md-code-font: ui-monospace, Menlo, Consolas, monospace;
+  --md-primary-fg-color: var(--govuk-blue);
+  --md-primary-fg-color--light: var(--govuk-blue-tint-50);
+  --md-primary-fg-color--dark: var(--govuk-link-hover);
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--govuk-link-hover);
+  --md-default-fg-color: var(--govuk-text);
+  --md-default-fg-color--light: var(--govuk-secondary-text);
+  --md-typeset-color: var(--govuk-text);
+  --md-typeset-a-color: var(--govuk-link);
+  --md-typeset-table-color: var(--govuk-border);
+}
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { color: var(--govuk-text); font-weight: 700; }
+.md-typeset a:hover { color: var(--govuk-link-hover); text-decoration: underline; }
+
+/* GOV.UK focus style: yellow background with a black underline. */
+.md-typeset a:focus-visible, .md-nav__link:focus-visible, .md-tabs__link:focus-visible {
+  outline: none;
+  background-color: var(--govuk-focus);
+  color: var(--govuk-text) !important;
+  box-shadow: 0 -2px var(--govuk-focus), 0 4px var(--govuk-text);
+  text-decoration: none;
+}
+
+/* Sidebar section titles (Your path, Build, Test...): bold, larger, in brand blue. */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--govuk-blue);
+  margin-top: 1.1em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--govuk-blue-tint-50);
+}
+
+/* Callouts in GOV.UK colours: note blue, tip green, important purple, warning orange, caution red. */
+.md-typeset .admonition.note { border-color: var(--govuk-blue); }
+.md-typeset .note > .admonition-title { background-color: #f4f8fb; }
+.md-typeset .note > .admonition-title::before { background-color: var(--govuk-blue); }
+.md-typeset .admonition.tip { border-color: var(--govuk-green); }
+.md-typeset .tip > .admonition-title { background-color: #f3f8f6; }
+.md-typeset .tip > .admonition-title::before { background-color: var(--govuk-green); }
+.md-typeset .admonition.important { border-color: var(--govuk-purple); }
+.md-typeset .important > .admonition-title { background-color: #f6f5fa; }
+.md-typeset .important > .admonition-title::before { background-color: var(--govuk-purple); }
+.md-typeset .admonition.warning { border-color: var(--govuk-orange); }
+.md-typeset .warning > .admonition-title { background-color: #fef8f5; }
+.md-typeset .warning > .admonition-title::before { background-color: #b7592a; }
+.md-typeset .admonition.danger { border-color: var(--govuk-red); }
+.md-typeset .danger > .admonition-title { background-color: #fcf5f5; }
+.md-typeset .danger > .admonition-title::before { background-color: var(--govuk-red); }
+
+/* Header: GOV.UK-style blue bar with a bold site title. No crown or GOV.UK logotype: this isn't a GOV.UK site. */
+.md-header__button.md-logo { display: none; }
+.md-header__title { margin-left: 0.4rem; }  /* line the title up with the tabs */
+.md-header__topic:first-child { font-weight: 700; font-size: 1.05rem; letter-spacing: 0; }
+.md-header, .md-tabs { box-shadow: none; }
+.md-tabs { border-bottom: 1px solid var(--govuk-blue-tint-50); }
+.md-tabs__link { color: #ffffff; opacity: 1; font-size: 0.75rem; }
+.md-tabs__item--active .md-tabs__link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.md-tabs__link:hover { color: #ffffff; text-decoration: underline; }
+
+/* Side menus: fixed from the first pixel of scrolling. Material starts the page 1.5rem lower than the menus' sticky
+   position, so they slid up before sticking. Removing that space also puts a page's title exactly where a heading
+   lands when you follow its permalink, so the page doesn't jump. */
+.md-main__inner { margin-top: 0; }
+
+/* Tables: GOV.UK light-blue header that sticks under the tabs while you scroll a long table, and alternate row
+   shading so wide rows are easy to follow. */
+.md-typeset table:not([class]) th {
+  background-color: #d2e2f1;   /* blue tint-80 */
+  color: var(--govuk-text);
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--govuk-blue-tint-95);
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: #e8f0f8;
+}
+
+/* Sticky headers need the table to scroll with the page, not inside its own box, so this applies only on screens wide
+   enough for tables to fit. Narrow screens keep sideways scrolling. 4.8rem is the header plus tabs, and 1px the
+   line under the tabs. */
+@media screen and (min-width: 60em) {
+  .md-typeset .md-typeset__scrollwrap { overflow: visible; }
+  .md-typeset .md-typeset__table { display: block; }
+  .md-typeset table:not([class]) {
+    display: table;
+    width: 100%;
+    overflow: visible;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .md-typeset table:not([class]) thead th {
+    position: sticky;
+    top: calc(4.8rem + 1px);
+    z-index: 1;
+    box-shadow: 0 1px 0 var(--govuk-blue-tint-50);
+  }
+}
+
+/* Expandable diagrams (see expand-diagrams.js). */
+.md-typeset div.mermaid[data-expandable] {
+  cursor: zoom-in;
+}
+.md-typeset .diagram-expand {
+  display: block;
+  margin: -0.4rem 0 1.2rem auto;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--govuk-border);
+  background: #ffffff;
+  color: var(--govuk-link);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.md-typeset .diagram-expand:hover {
+  color: var(--govuk-link-hover);
+  border-color: var(--govuk-link-hover);
+}
+.diagram-expand:focus-visible,
+.diagram-overlay__close:focus-visible {
+  outline: 3px solid var(--govuk-focus);
+  outline-offset: 0;
+  box-shadow: 0 4px 0 var(--govuk-text);
+}
+body.diagram-is-expanded {
+  overflow: hidden;
+}
+.diagram-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 12, 12, 0.6);
+  padding: 1.5rem;
+}
+.diagram-overlay__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: #ffffff;
+  padding: 1.5rem;
+  overflow: auto;
+}
+.diagram-overlay__stage div.mermaid {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  cursor: zoom-out;
+}
+.diagram-overlay__close {
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 0;
+  background: #ffffff;
+  color: var(--govuk-text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Emoji in page text, tabs and menus (wrapped by mkdocs_hooks.py). Picture emoji are shown in grey, so they sit
+   with GOV.UK's black, white and blue rather than competing with it. */
+.cdp-emoji { filter: grayscale(1); }
+/* A tab link is a flex box, which drops the space after a wrapped emoji. Put it back inside the emoji, so the active
+   tab's underline runs unbroken under the emoji and the label. */
+.md-tabs__link .cdp-emoji::after { content: "\00a0"; }
+
+/* Emoji whose colour is their meaning, redrawn in GOV.UK colours. Circles match the callouts above; squares match
+   the diagram key in README.md, using the same fill and border as the diagrams. */
+.md-typeset .cdp-swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.1em;
+  box-sizing: border-box;
+}
+.md-typeset .cdp-swatch--circle { border-radius: 50%; }
+.md-typeset .cdp-swatch--circle.cdp-swatch--green  { background: var(--govuk-green); }
+.md-typeset .cdp-swatch--circle.cdp-swatch--blue   { background: var(--govuk-blue); }
+.md-typeset .cdp-swatch--circle.cdp-swatch--purple { background: var(--govuk-purple); }
+.md-typeset .cdp-swatch--circle.cdp-swatch--yellow { background: var(--govuk-focus); border: 1px solid #b29a00; }
+.md-typeset .cdp-swatch--circle.cdp-swatch--orange { background: var(--govuk-orange); }
+.md-typeset .cdp-swatch--circle.cdp-swatch--red    { background: var(--govuk-red); }
+.md-typeset .cdp-swatch--square { border: 2px solid; }
+.md-typeset .cdp-swatch--square.cdp-swatch--teal   { background: #e0f2f1; border-color: #00796b; }
+.md-typeset .cdp-swatch--square.cdp-swatch--blue   { background: #e3f2fd; border-color: #1565c0; }
+.md-typeset .cdp-swatch--square.cdp-swatch--purple { background: #f3e5f5; border-color: #6a1b9a; }
+.md-typeset .cdp-swatch--square.cdp-swatch--grey   { background: #eceff1; border-color: #546e7a; }
+.md-typeset .cdp-swatch--square.cdp-swatch--amber  { background: #fff8e1; border-color: #f9a825; }
+.md-typeset .cdp-swatch--square.cdp-swatch--white  { background: #fafafa; border-color: #616161; border-width: 1px; }
+
+/* Yes and no marks: a GOV.UK green tick and red cross. */
+.md-typeset .cdp-mark { font-weight: 700; }
+.md-typeset .cdp-mark--yes { color: var(--govuk-green); }
+.md-typeset .cdp-mark--no  { color: var(--govuk-red); }
