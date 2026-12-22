@@ -15,7 +15,7 @@ instead. If the content never varies with user input, a content management syste
 %%{init: {"flowchart": {"rankSpacing": 34}}}%%
 flowchart LR
     PU(["icon:users Public"]):::user
-    DU(["icon:client Defra staff"]):::user
+    DU(["icon:office Defra network"]):::user
     subgraph CDP["CDP environment"]
         direction LR
         PUB_LB["icon:waf icon:alb Public ALB"]:::platform

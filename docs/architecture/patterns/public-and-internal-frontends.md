@@ -14,7 +14,7 @@ This fits any service where staff review, approve or manage what the public subm
 %%{init: {"flowchart": {"rankSpacing": 34}}}%%
 flowchart LR
     PU(["icon:users Public"]):::user
-    STAFF(["icon:client Defra staff"]):::user
+    STAFF(["icon:office Defra network"]):::user
     DID["Defra ID"]:::ext
     ENTRA["icon:microsoft Entra ID"]:::ext
     subgraph CDP["CDP environment"]

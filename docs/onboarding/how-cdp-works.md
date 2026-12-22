@@ -130,7 +130,7 @@ Each environment has two **zones**, and every service lives in one of them:
 %%{init: {"flowchart": {"rankSpacing": 44, "nodeSpacing": 60, "subGraphTitleMargin": {"top": 10, "bottom": 18}}}}%%
 flowchart TB
     PUBLIC(["icon:users Public"])
-    STAFF(["icon:client Defra staff"])
+    STAFF(["icon:office Defra network"])
     subgraph CDP["CDP environment"]
         EDGE["icon:shield icon:waf icon:alb Public ALB"]
         INT["icon:waf icon:alb Internal ALB"]
