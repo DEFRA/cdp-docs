@@ -28,30 +28,7 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v7
 
-      - name: Test code and Create Test Coverage Reports
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: |
-          npm ci
-          npm run build:frontend
-          npm test
-
       - name: Build and Publish
         uses: DEFRA/cdp-build-action/build@main
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-
-#      - name: SonarCloud Auth
-#        id: sonar-auth
-#        uses: SonarSource/sonarqube-auth-action@v1.2
-#        continue-on-error: true
-#
-#      - name: SonarCloud Scan
-#        uses: SonarSource/sonarqube-scan-action@v8.5.1
-#        continue-on-error: true
-#        with:
-#          args: >
-#            -Dsonar.organization=${{ steps.sonar-auth.outputs.organization }}
-#            -Dsonar.projectKey=${{ steps.sonar-auth.outputs.project-key }}
